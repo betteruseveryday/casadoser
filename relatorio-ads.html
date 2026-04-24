@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligência de Anúncios — Espiritualidade + Neurociência Brasil 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --dark: #0D0820; --purple: #6B21A8; --violet: #4C1D95; --gold: #C9A84C;
+    --blue: #1D4ED8; --teal: #0F766E; --red: #991B1B; --green: #14532D;
+    --light: #F5F3FF; --mid: #EDE9FE; --white: #FFFFFF; --gray: #6B7280; --text: #1A1A2E;
+  }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body { font-family: "Inter", sans-serif; color: var(--text); background: #F8F9FA; line-height: 1.7; }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(160deg, #0D0820 0%, #1A0A35 50%, #0D0820 100%);
+    padding: 100px 40px 80px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cover::before { content:""; position:absolute; inset:0; background: radial-gradient(ellipse 55% 40% at 50% 60%, rgba(107,33,168,.35) 0%, transparent 70%); }
+  .cover-label { font-size:.7rem; letter-spacing:.28em; color:var(--gold); text-transform:uppercase; margin-bottom:1.5rem; position:relative; }
+  .cover h1 { font-family:"Playfair Display",serif; font-size:clamp(2rem,5vw,4rem); font-weight:900; color:#fff; line-height:1.1; margin-bottom:1rem; position:relative; }
+  .cover-sub { font-size:.85rem; color:#DDD6FE; margin-bottom:2rem; position:relative; }
+  .cover-meta { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; position:relative; margin-top:2rem; }
+  .cover-meta-item { text-align:center; }
+  .cover-meta-num { font-size:1.8rem; font-weight:700; color:var(--gold); display:block; }
+  .cover-meta-label { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+  .cover-line { width:60px; height:2px; background:var(--gold); margin:1.5rem auto; position:relative; }
+
+  /* LAYOUT */
+  .container { max-width:1100px; margin:0 auto; padding:60px 24px; }
+  .section { margin-bottom:60px; }
+  .section-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; padding-bottom:1rem; border-bottom:3px solid var(--purple); }
+  .section-num { font-size:2.5rem; font-weight:700; color:var(--mid); font-family:"Playfair Display",serif; }
+  .section-title { font-family:"Playfair Display",serif; font-size:1.6rem; font-weight:700; color:var(--dark); }
+  p.lead { font-size:1rem; color:#374151; line-height:1.75; margin-bottom:1.2rem; }
+
+  /* INSIGHT BOX */
+  .insight { background:var(--light); border-left:4px solid var(--purple); padding:1rem 1.4rem; border-radius:0 8px 8px 0; margin:1.5rem 0; }
+  .insight strong { color:var(--violet); }
+
+  /* TABLES */
+  .table-wrap { overflow-x:auto; border-radius:10px; box-shadow:0 2px 12px rgba(0,0,0,.08); margin:1.5rem 0; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:.88rem; }
+  thead tr { background:var(--violet); }
+  thead th { color:#fff; padding:.8rem 1rem; text-align:left; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
+  tbody tr { border-bottom:1px solid #EDE9FE; transition:background .15s; }
+  tbody tr:hover { background:#FAFAFA; }
+  tbody tr:last-child { border-bottom:none; }
+  td { padding:.75rem 1rem; color:#374151; vertical-align:top; }
+  td.label { font-weight:600; color:var(--violet); font-size:.82rem; }
+  td.gold { color:#92400E; font-weight:600; }
+  td.green { color:var(--green); font-weight:600; }
+  td.red { color:var(--red); font-weight:600; }
+  td.gray { color:var(--gray); }
+  .badge { display:inline-block; padding:.2rem .55rem; border-radius:999px; font-size:.65rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .badge-purple { background:#EDE9FE; color:var(--violet); }
+  .badge-gold { background:#FEF3C7; color:#92400E; }
+  .badge-green { background:#DCFCE7; color:#166534; }
+  .badge-blue { background:#DBEAFE; color:#1E40AF; }
+  .badge-teal { background:#CCFBF1; color:#0F766E; }
+  .badge-red { background:#FEE2E2; color:var(--red); }
+  .badge-gray { background:#F3F4F6; color:#374151; }
+
+  /* CARDS */
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin:1.5rem 0; }
+  .card { background:#fff; border:1px solid #EDE9FE; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .card-header { padding:1rem 1.2rem .8rem; }
+  .card-name { font-family:"Playfair Display",serif; font-size:1.1rem; font-weight:700; color:#fff; }
+  .card-sub { font-size:.72rem; color:rgba(255,255,255,.75); margin-top:.3rem; }
+  .card-body { padding:1rem 1.2rem; }
+  .card-row { display:flex; justify-content:space-between; align-items:center; padding:.35rem 0; border-bottom:1px dashed #EDE9FE; font-size:.83rem; }
+  .card-row:last-child { border-bottom:none; }
+  .card-row-label { color:var(--gray); }
+  .card-row-val { font-weight:600; color:var(--text); text-align:right; }
+  .card-angle { background:#F5F3FF; border-radius:6px; padding:.6rem .9rem; margin-top:.8rem; font-size:.82rem; font-style:italic; color:var(--violet); line-height:1.5; }
+  .card-angle::before { content:"""; color:var(--gold); font-size:1.2rem; }
+
+  /* METRIC BOXES */
+  .metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .metric { background:#fff; border:1px solid #EDE9FE; border-radius:10px; padding:1.2rem 1rem; text-align:center; }
+  .metric-val { font-size:1.8rem; font-weight:700; color:var(--violet); display:block; }
+  .metric-label { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin-top:.4rem; display:block; }
+  .metric-note { font-size:.72rem; color:#9CA3AF; margin-top:.3rem; display:block; }
+
+  /* SCENARIO CARDS */
+  .scenario-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin:1.5rem 0; }
+  .scenario { border-radius:10px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.1); }
+  .scenario-header { padding:1.2rem 1.4rem; }
+  .scenario-header h3 { font-family:"Playfair Display",serif; font-size:1.2rem; font-weight:700; color:#fff; }
+  .scenario-header p { font-size:.78rem; color:rgba(255,255,255,.75); margin-top:.3rem; }
+  .scenario-body { background:#fff; padding:1.2rem 1.4rem; }
+  .scenario-row { display:flex; justify-content:space-between; padding:.4rem 0; border-bottom:1px solid #F3F4F6; font-size:.85rem; }
+  .scenario-row:last-child { border-bottom:none; }
+  .scenario-key { color:#6B7280; }
+  .scenario-val { font-weight:600; }
+  .scenario-result { background:var(--light); border-radius:0 0 10px 10px; padding:.8rem 1.4rem; display:flex; justify-content:space-between; align-items:center; }
+  .scenario-result-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--violet); font-weight:600; }
+  .scenario-result-val { font-size:1.3rem; font-weight:700; color:var(--violet); }
+
+  /* PLATFORM BARS */
+  .platform-row { display:flex; align-items:center; gap:1rem; margin:.7rem 0; }
+  .platform-name { font-size:.82rem; font-weight:600; width:140px; flex-shrink:0; }
+  .platform-bar-wrap { flex:1; background:#EDE9FE; border-radius:999px; height:10px; }
+  .platform-bar { height:10px; border-radius:999px; }
+  .platform-score { font-size:.8rem; font-weight:700; color:var(--violet); width:40px; text-align:right; }
+
+  /* FOOTER */
+  .footer { background:var(--dark); padding:40px; text-align:center; }
+  .footer p { font-size:.75rem; color:rgba(255,255,255,.4); }
+  .footer strong { color:var(--gold); }
+
+  /* DISCLAIMER */
+  .disclaimer { background:#FEF3C7; border:1px solid #FDE68A; border-radius:8px; padding:1rem 1.4rem; font-size:.8rem; color:#92400E; margin:1.5rem 0; }
+
+  @media(max-width:640px) { .cover { padding:60px 20px 50px; } .cover-meta { gap:1.2rem; } }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-label">Inteligência Competitiva — Código da Abundância</p>
+  <h1>Mapa de Anúncios<br>Espiritualidade · Neurociência<br>Lei da Atração · PNL · Reprogramação</h1>
+  <p class="cover-sub">Brasil 2025–2026 · Meta Ads · YouTube · TikTok · Google</p>
+  <div class="cover-line"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><span class="cover-meta-num">8</span><span class="cover-meta-label">Players mapeados</span></div>
+    <div class="cover-meta-item"><span class="cover-meta-num">4</span><span class="cover-meta-label">Plataformas</span></div>
+    <div class="cover-meta-item"><span class="cover-meta-num">12</span><span class="cover-meta-label">Métricas de benchmark</span></div>
+    <div class="cover-meta-item"><span class="cover-meta-num">6</span><span class="cover-meta-label">Cenários de ROI</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 01 · PLAYERS -->
+<div class="section">
+  <div class="section-header"><span class="section-num">01</span><h2 class="section-title">Principais Anunciantes do Nicho — Brasil</h2></div>
+  <p class="lead">Mapeamento dos players com maior volume e consistência de anúncios pagos nos últimos 12 meses no nicho de espiritualidade aplicada, neurociência comportamental, lei da atração, PNL e reprogramação subconsciente no Brasil.</p>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#6B21A8,#1A0A35)">
+        <div class="card-name">Elainne Ourives</div>
+        <div class="card-sub">Técnica Hertz · Holo Cocriação · DNA Milionário</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-val">FB · IG · YouTube · Podcast</span></div>
+        <div class="card-row"><span class="card-row-label">Tempo rodando ads</span><span class="card-row-val">+5 anos (consistente)</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket principal</span><span class="card-row-val">R$497 – R$2.000</span></div>
+        <div class="card-row"><span class="card-row-label">Turmas/ano</span><span class="card-row-val">~6 turmas (modelo cohort)</span></div>
+        <div class="card-row"><span class="card-row-label">Base declarada</span><span class="card-row-val">120.000 alunos · 37 países</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-purple">Espiritual + Quântico</span></span></div>
+        <div class="card-angle">Reprogramação da frequência vibracional — sem esforço, com ciência alemã</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#1E40AF,#0D0820)">
+        <div class="card-name">Paulo Aguiar</div>
+        <div class="card-sub">Fundamentos da Sintonização</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-val">IG · FB · YouTube</span></div>
+        <div class="card-row"><span class="card-row-label">Tempo rodando ads</span><span class="card-row-val">2–3 anos (em escala)</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket principal</span><span class="card-row-val">R$1.997 – R$5.000</span></div>
+        <div class="card-row"><span class="card-row-label">Formato do produto</span><span class="card-row-val">Programa digital + live zoom</span></div>
+        <div class="card-row"><span class="card-row-label">Credencial</span><span class="card-row-val">Milionário aos 24 anos</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-blue">Quântico + Aspiracional</span></span></div>
+        <div class="card-angle">Você não está criando sua realidade. Está reagindo a ela.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#1E3A5F,#0D0820)">
+        <div class="card-name">Tiago Brunet</div>
+        <div class="card-sub">Método Destiny · Instituto Destiny</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-val">FB · IG · YouTube · Hotmart</span></div>
+        <div class="card-row"><span class="card-row-label">Tempo rodando ads</span><span class="card-row-val">+7 anos (líder absoluto)</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket principal</span><span class="card-row-val">R$2.000 – R$8.000 (presencial)</span></div>
+        <div class="card-row"><span class="card-row-label">Formato</span><span class="card-row-val">Evento presencial + digital</span></div>
+        <div class="card-row"><span class="card-row-label">Base declarada</span><span class="card-row-val">30.000+ em eventos ao vivo</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-gold">Espiritual + Bíblico + Ciência</span></span></div>
+        <div class="card-angle">Princípios milenares + neurociência para uma vida de paz e prosperidade</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#0F766E,#0D0820)">
+        <div class="card-name">Fabiano de Abreu</div>
+        <div class="card-sub">Neurociência aplicada · Consciência</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-val">IG · YouTube · LinkedIn</span></div>
+        <div class="card-row"><span class="card-row-label">Tempo rodando ads</span><span class="card-row-val">2–4 anos</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket principal</span><span class="card-row-val">R$297 – R$1.500</span></div>
+        <div class="card-row"><span class="card-row-label">Credencial</span><span class="card-row-val">PhD · Neurocientista</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-teal">100% Científico</span></span></div>
+        <div class="card-angle">A ciência que explica a espiritualidade — sem misticismo, com neurobiologia</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#92400E,#1A0A35)">
+        <div class="card-name">Geração Quântica</div>
+        <div class="card-sub">Consciência · IA · Escala Digital</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-val">IG · FB · YouTube</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket principal</span><span class="card-row-val">R$497 – R$2.000</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-gold">Quântico + IA + Resultados</span></span></div>
+        <div class="card-angle">Crie com consciência. Escale com inteligência artificial.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#14532D,#0D0820)">
+        <div class="card-name">Reprogramação Mental (nicho genérico)</div>
+        <div class="card-sub">Dezenas de criadores · anúncios de baixo ticket</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="card-row-label">Plataformas ativas</span><span class="card-row-label">FB · IG · TikTok</span></div>
+        <div class="card-row"><span class="card-row-label">Ticket típico</span><span class="card-row-val">R$37 – R$197</span></div>
+        <div class="card-row"><span class="card-row-label">Formato dominante</span><span class="card-row-val">VSL curta · E-book · Áudio</span></div>
+        <div class="card-row"><span class="card-row-label">Posicionamento</span><span class="card-row-val"><span class="badge badge-gray">Volume · Low Ticket</span></span></div>
+        <div class="card-angle">Reprogramação subconsciente para atrair dinheiro dormindo — apenas R$47</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 02 · PLATAFORMAS -->
+<div class="section">
+  <div class="section-header"><span class="section-num">02</span><h2 class="section-title">Plataformas por Volume e Efetividade no Nicho</h2></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Plataforma</th>
+          <th>Volume de Ads (nicho BR)</th>
+          <th>Formato dominante</th>
+          <th>Audiência principal</th>
+          <th>Custo relativo</th>
+          <th>Melhor para</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Instagram Feed + Reels</td>
+          <td><span class="badge badge-purple">Muito Alto ●●●●●</span></td>
+          <td>Reels 30–60s · Carrossel · Story</td>
+          <td>Mulheres 28–48 · urbanas</td>
+          <td class="gold">R$8–18 CPM</td>
+          <td>Awareness + conversão direta</td>
+        </tr>
+        <tr>
+          <td class="label">Facebook Feed + Stories</td>
+          <td><span class="badge badge-purple">Alto ●●●●</span></td>
+          <td>VSL · Carrossel · Imagem estática</td>
+          <td>35–55 anos · todos os gêneros</td>
+          <td class="green">R$6–14 CPM</td>
+          <td>Remarketing · público mais velho</td>
+        </tr>
+        <tr>
+          <td class="label">YouTube (TrueView + Bumper)</td>
+          <td><span class="badge badge-blue">Médio ●●●</span></td>
+          <td>Pre-roll 15–90s · VSL longa</td>
+          <td>Interessados em conteúdo técnico</td>
+          <td class="gold">R$10–25 CPM</td>
+          <td>Construção de autoridade + trust</td>
+        </tr>
+        <tr>
+          <td class="label">TikTok Ads</td>
+          <td><span class="badge badge-teal">Crescente ●●●</span></td>
+          <td>Vídeo nativo 15–60s</td>
+          <td>18–35 anos · mais jovem</td>
+          <td class="green">R$5–12 CPM</td>
+          <td>Alcance orgânico amplificado</td>
+        </tr>
+        <tr>
+          <td class="label">Google Search Ads</td>
+          <td><span class="badge badge-gray">Baixo ●●</span></td>
+          <td>Texto · Search intent</td>
+          <td>Quem já pesquisa ativamente</td>
+          <td class="red">R$2–6 CPC</td>
+          <td>Fundo de funil · branded search</td>
+        </tr>
+        <tr>
+          <td class="label">Podcast Ads (Spotify/RSS)</td>
+          <td><span class="badge badge-gray">Emergente ●●</span></td>
+          <td>Mid-roll 30–60s · host-read</td>
+          <td>35–55 · educação + espiritualidade</td>
+          <td class="gray">CPM variável</td>
+          <td>Autoridade + público engajado</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <strong>Onde o nicho é mais forte:</strong> Instagram Reels e Facebook Feed dominam — são onde Elainne Ourives, Paulo Aguiar e Tiago Brunet concentram seus maiores investimentos. TikTok está crescendo rapidamente mas o público de compra de ticket acima de R$500 ainda é mais forte no Meta.
+  </div>
+</div>
+
+<!-- 03 · ÂNGULOS E HOOKS -->
+<div class="section">
+  <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Ângulos e Hooks que Mais Convertem no Nicho</h2></div>
+  <p class="lead">Com base nos anúncios observados nos últimos 12 meses, estes são os padrões de copy e criativo com maior frequência e longevidade — o que está rodando por mais tempo é o que está convertendo.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Tipo de Ângulo</th><th>Exemplos de Hook Observados</th><th>Plataforma</th><th>Ticket alvo</th><th>Efetividade estimada</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Problema + Diagnóstico</td>
+          <td>"Você não está criando sua realidade — está reagindo a ela."<br>"Por que você visualiza abundância mas ainda sente escassez no corpo?"</td>
+          <td>IG Reels · FB Feed</td>
+          <td>R$497–2.000</td>
+          <td><span class="badge badge-purple">Muito Alto</span></td>
+        </tr>
+        <tr>
+          <td class="label">Credencial + Prova Social</td>
+          <td>"Mais de 120.000 pessoas em 37 países já reprogramaram..."<br>"Milionário aos 24 — aprendi que o problema era interno."</td>
+          <td>FB Feed · YouTube</td>
+          <td>R$1.000–5.000</td>
+          <td><span class="badge badge-purple">Alto</span></td>
+        </tr>
+        <tr>
+          <td class="label">Ciência + Curiosidade</td>
+          <td>"A neurociência descobriu que 95% das suas decisões são subconscientes."<br>"O estado theta do cérebro é onde a reprogramação acontece de verdade."</td>
+          <td>IG · YouTube</td>
+          <td>R$97–997</td>
+          <td><span class="badge badge-blue">Alto</span></td>
+        </tr>
+        <tr>
+          <td class="label">Infância + Arquivo Subconsciente</td>
+          <td>"O que te foi dito entre 0 e 7 anos ainda pilota suas decisões hoje."<br>"Suas crenças sobre dinheiro foram programadas antes dos 7 anos."</td>
+          <td>IG Reels · FB</td>
+          <td>R$97–497</td>
+          <td><span class="badge badge-purple">Muito Alto</span></td>
+        </tr>
+        <tr>
+          <td class="label">Frequência + Vibração (soft)</td>
+          <td>"Você trabalha muito mas o dinheiro não fica — e existe uma razão neurológica pra isso."<br>"Aprenda a sintonizar a frequência da abundância."</td>
+          <td>IG · TikTok</td>
+          <td>R$47–197</td>
+          <td><span class="badge badge-blue">Médio-Alto</span></td>
+        </tr>
+        <tr>
+          <td class="label">Urgência + Escassez</td>
+          <td>"Turma 16 com vagas limitadas — inscrições até sexta."<br>"Acesso liberado por 48 horas."</td>
+          <td>IG Stories · FB</td>
+          <td>Todos os tickets</td>
+          <td><span class="badge badge-teal">Médio (em queda)</span></td>
+        </tr>
+        <tr>
+          <td class="label">VSL — "História de Transformação"</td>
+          <td>Vídeo de 3–12 min com arco: problema → descoberta → resultado → oferta</td>
+          <td>YouTube · FB Feed</td>
+          <td>R$497–5.000</td>
+          <td><span class="badge badge-purple">Muito Alto (ticket alto)</span></td>
+        </tr>
+        <tr>
+          <td class="label">UGC / Depoimento Real</td>
+          <td>Aluna gravando vídeo curto: "Eu não acreditava que funcionaria, mas em 21 dias..."</td>
+          <td>IG Reels · TikTok</td>
+          <td>R$97–497</td>
+          <td><span class="badge badge-teal">Crescente</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <strong>O ângulo da infância (0–7 anos)</strong> é o diferencial competitivo mais forte para o Código da Abundância. É o único player que ancorará esse ângulo com a profundidade psicanalítica de Carla Dias — nenhum dos concorrentes mapeados tem essa credencial clínica.
+  </div>
+</div>
+
+<!-- 04 · BENCHMARKS -->
+<div class="section">
+  <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Benchmarks de Performance — Meta Ads Brasil 2025–2026</h2></div>
+  <p class="lead">Dados consolidados de múltiplas fontes (Sovran.ai, SuperAds, WordStream, Triple Whale — baseados em $3B+ em gastos de anúncios). Valores em R$ calculados a câmbio de R$5,80 por USD.</p>
+
+  <div class="disclaimer">
+    ⚠ Benchmarks globais adaptados para Brasil. CPMs no Brasil são tipicamente 40–60% mais baixos que a média global pela menor competição no leilão do Meta. Use as faixas BR como referência primária.
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric">
+      <span class="metric-val">R$8–18</span>
+      <span class="metric-label">CPM Médio Brasil</span>
+      <span class="metric-note">Health/Wellness/Educação</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">R$0,40–1,20</span>
+      <span class="metric-label">CPC Médio Brasil</span>
+      <span class="metric-note">Nicho espiritualidade/educação</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">2,10–2,80%</span>
+      <span class="metric-label">CTR Médio</span>
+      <span class="metric-note">Educação · Personal Services</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">R$5–20</span>
+      <span class="metric-label">CPL (Lead Gratuito)</span>
+      <span class="metric-note">WhatsApp · e-mail opt-in</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">R$40–120</span>
+      <span class="metric-label">CPL (Lead Qualificado)</span>
+      <span class="metric-note">Webinário · VSL com opt-in</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">1,5–3,0%</span>
+      <span class="metric-label">Taxa Conversão Direta</span>
+      <span class="metric-note">Tráfego frio → venda</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">8–15%</span>
+      <span class="metric-label">Taxa Conversão Retargeting</span>
+      <span class="metric-note">Lista quente / compradores</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">1,93x–2,98x</span>
+      <span class="metric-label">ROAS Mediano Global</span>
+      <span class="metric-note">Meta Ads todas indústrias</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">4,52x</span>
+      <span class="metric-label">ROAS Advantage+</span>
+      <span class="metric-note">vs 3,70x campanha manual</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">Jan–Mar</span>
+      <span class="metric-label">Menor CPM do Ano</span>
+      <span class="metric-note">Q1 até 26% mais barato que Q4</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">R$160</span>
+      <span class="metric-label">CPA Mediano Infoproduto BR</span>
+      <span class="metric-note">Custo por venda (ticket médio)</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">60%</span>
+      <span class="metric-label">Meta mais barato que Google</span>
+      <span class="metric-note">CPL: R$160 Meta vs R$406 Google</span>
+    </div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:2rem">
+    <table>
+      <thead>
+        <tr><th>Indústria (referência global)</th><th>CPM</th><th>CPC</th><th>CTR</th><th>Aplicação para o nicho</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="label">Beauty & Health</td><td>$12,46</td><td>$0,72</td><td>2,30%</td><td>Mais próximo de espiritualidade/bem-estar</td></tr>
+        <tr><td class="label">Education</td><td>$10,50</td><td>$0,85</td><td>2,10%</td><td>Infoprodutos educacionais</td></tr>
+        <tr><td class="label">Personal Services</td><td>$11,00</td><td>$1,00</td><td>2,10%</td><td>Mentoria, coaching, terapia</td></tr>
+        <tr><td class="label">Finance & Insurance</td><td>$16,00</td><td>$1,22</td><td>1,80%</td><td>Produtos com ângulo financeiro</td></tr>
+        <tr><td class="label">E-commerce geral</td><td>$13,48</td><td>$0,95</td><td>1,80%</td><td>Benchmark mediano</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.75rem;color:#9CA3AF;margin-top:.5rem">Fonte: Sovran.ai, WordStream 2025, Triple Whale. CPMs Brasil: reduzir 40–60% dos valores globais.</p>
+</div>
+
+<!-- 05 · CENÁRIOS ROI -->
+<div class="section">
+  <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Projeções de Investimento × Conversão × Lucro</h2></div>
+  <p class="lead">Cenários calculados com os benchmarks do nicho aplicados ao mercado brasileiro. Baseados em funil direto (anúncio → página de vendas → compra) e funil de aquecimento (anúncio → lead → sequência → venda).</p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--violet);margin:2rem 0 1rem">Produto: O Arquivo dos 7 Anos — Ticket R$97</h3>
+  <div class="scenario-grid">
+    <div class="scenario">
+      <div class="scenario-header" style="background:#7C3AED">
+        <h3>Conservador</h3><p>Início · primeiros 30 dias · criativo em teste</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento/mês</span><span class="scenario-val">R$ 1.500</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPM estimado</span><span class="scenario-val">R$ 14</span></div>
+        <div class="scenario-row"><span class="scenario-key">Impressões</span><span class="scenario-val">107.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CTR (1,8%)</span><span class="scenario-val">~1.926 cliques</span></div>
+        <div class="scenario-row"><span class="scenario-key">Taxa de conversão (1,5%)</span><span class="scenario-val">~29 vendas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta</span><span class="scenario-val">R$ 2.813</span></div>
+        <div class="scenario-row"><span class="scenario-key">Custo por venda (CPA)</span><span class="scenario-val">R$ 52</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#7C3AED">R$ 1.313 · ROAS 1,9x</span></div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header" style="background:#4C1D95">
+        <h3>Moderado</h3><p>Criativos otimizados · 2–3 meses rodando</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento/mês</span><span class="scenario-val">R$ 4.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPM estimado</span><span class="scenario-val">R$ 12</span></div>
+        <div class="scenario-row"><span class="scenario-key">Impressões</span><span class="scenario-val">333.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CTR (2,2%)</span><span class="scenario-val">~7.333 cliques</span></div>
+        <div class="scenario-row"><span class="scenario-key">Taxa de conversão (2%)</span><span class="scenario-val">~147 vendas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta</span><span class="scenario-val">R$ 14.259</span></div>
+        <div class="scenario-row"><span class="scenario-key">Custo por venda (CPA)</span><span class="scenario-val">R$ 27</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#4C1D95">R$ 10.259 · ROAS 3,6x</span></div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header" style="background:#1E3A5F">
+        <h3>Agressivo / Escala</h3><p>Criativo vencedor escalado · Advantage+</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento/mês</span><span class="scenario-val">R$ 12.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPM estimado</span><span class="scenario-val">R$ 15</span></div>
+        <div class="scenario-row"><span class="scenario-key">Impressões</span><span class="scenario-val">800.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CTR (2,5%)</span><span class="scenario-val">~20.000 cliques</span></div>
+        <div class="scenario-row"><span class="scenario-key">Taxa de conversão (2,5%)</span><span class="scenario-val">~500 vendas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta</span><span class="scenario-val">R$ 48.500</span></div>
+        <div class="scenario-row"><span class="scenario-key">Custo por venda (CPA)</span><span class="scenario-val">R$ 24</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#1E3A5F">R$ 36.500 · ROAS 4,0x</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--violet);margin:2.5rem 0 1rem">Produto: Modo Criação — Ticket R$997</h3>
+  <div class="scenario-grid">
+    <div class="scenario">
+      <div class="scenario-header" style="background:#1E40AF">
+        <h3>Lançamento para Lista Quente</h3><p>Remarketing compradores do Arquivo dos 7 Anos</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento/mês</span><span class="scenario-val">R$ 2.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">Tipo</span><span class="scenario-val">Retargeting lista quente</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPM estimado</span><span class="scenario-val">R$ 6–8 (audiência custom)</span></div>
+        <div class="scenario-row"><span class="scenario-key">Taxa de conversão estimada</span><span class="scenario-val">8–12% (lista quente)</span></div>
+        <div class="scenario-row"><span class="scenario-key">Com 500 compradores na lista</span><span class="scenario-val">40–60 vendas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta</span><span class="scenario-val">R$ 39.880 – R$ 59.820</span></div>
+        <div class="scenario-row"><span class="scenario-key">Custo por venda (CPA)</span><span class="scenario-val">R$ 33–50</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#1E40AF">R$ 37.880–57.820 · ROAS 20–30x</span></div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header" style="background:#6B21A8">
+        <h3>Tráfego Frio — Moderado</h3><p>Funil de aquecimento: lead → webinário → venda</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento/mês</span><span class="scenario-val">R$ 6.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPL (lead para webinário)</span><span class="scenario-val">R$ 25–40</span></div>
+        <div class="scenario-row"><span class="scenario-key">Leads gerados</span><span class="scenario-val">150–240 leads</span></div>
+        <div class="scenario-row"><span class="scenario-key">Comparecimento webinário</span><span class="scenario-val">30–40% = 45–96 pessoas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Conversão webinário (15%)</span><span class="scenario-val">7–14 vendas</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta</span><span class="scenario-val">R$ 6.979 – R$ 13.958</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPA médio</span><span class="scenario-val">R$ 428 – R$ 857</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#6B21A8">R$ 979–7.958 · ROAS 1,2–2,3x</span></div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header" style="background:#0F766E">
+        <h3>Combo Escalado</h3><p>Arquivo (entrada) → upsell automático Modo Criação</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row"><span class="scenario-key">Investimento total/mês</span><span class="scenario-val">R$ 8.000</span></div>
+        <div class="scenario-row"><span class="scenario-key">Vendas do Arquivo (R$97)</span><span class="scenario-val">~200 vendas = R$19.400</span></div>
+        <div class="scenario-row"><span class="scenario-key">Upsell Modo Criação (15%)</span><span class="scenario-val">~30 vendas = R$29.910</span></div>
+        <div class="scenario-row"><span class="scenario-key">Receita bruta total</span><span class="scenario-val">R$ 49.310</span></div>
+        <div class="scenario-row"><span class="scenario-key">CPA médio ponderado</span><span class="scenario-val">R$ 40 (custo diluído)</span></div>
+        <div class="scenario-row"><span class="scenario-key">Ticket médio combinado</span><span class="scenario-val">R$ 246 por cliente</span></div>
+      </div>
+      <div class="scenario-result"><span class="scenario-result-label">Lucro estimado</span><span class="scenario-result-val" style="color:#0F766E">R$ 41.310 · ROAS 6,2x</span></div>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-top:2rem">
+    <strong>Estratégia de maior ROAS no curto prazo:</strong> lançar Modo Criação exclusivamente para a base de compradores do Arquivo dos 7 Anos antes de abrir para tráfego frio. O custo por aquisição cai para quase zero (audiência custom já paga) e a taxa de conversão pode chegar a 10–15%, gerando ROAS de 20–30x sobre o investimento em ads.
+  </div>
+</div>
+
+<!-- 06 · CALENDÁRIO DE INVESTIMENTO -->
+<div class="section">
+  <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Calendário Estratégico de Investimento</h2></div>
+  <p class="lead">Sazonalidade e timing ideal para o nicho de espiritualidade/desenvolvimento pessoal no Brasil.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Período</th><th>CPM Relativo</th><th>Comportamento do Nicho</th><th>Estratégia Recomendada</th><th>Prioridade</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Janeiro – Março</td>
+          <td class="green">Baixo (–20 a –30%)</td>
+          <td>Alta demanda por mudança pós-virada do ano</td>
+          <td>Escalar agressivo — menor CPM + maior demanda</td>
+          <td><span class="badge badge-purple">Máxima</span></td>
+        </tr>
+        <tr>
+          <td class="label">Abril – Junho</td>
+          <td class="gold">Médio</td>
+          <td>Sustentação — público ainda motivado</td>
+          <td>Manter escala, testar novos criativos</td>
+          <td><span class="badge badge-blue">Alta</span></td>
+        </tr>
+        <tr>
+          <td class="label">Julho – Agosto</td>
+          <td class="gold">Médio-baixo</td>
+          <td>Recuo natural — férias, distração</td>
+          <td>Reduzir volume, focar em remarketing e lista</td>
+          <td><span class="badge badge-teal">Média</span></td>
+        </tr>
+        <tr>
+          <td class="label">Setembro – Outubro</td>
+          <td class="gold">Médio-alto</td>
+          <td>Retomada pré-Q4 — renovação de intenções</td>
+          <td>Lançamento de novos produtos ou turmas</td>
+          <td><span class="badge badge-blue">Alta</span></td>
+        </tr>
+        <tr>
+          <td class="label">Novembro – Dezembro</td>
+          <td class="red">Alto (+26% vs Q1)</td>
+          <td>Black Friday + Natal aumentam competição</td>
+          <td>Reduzir tráfego frio · apostar em lista quente</td>
+          <td><span class="badge badge-gray">Seletiva</span></td>
+        </tr>
+        <tr>
+          <td class="label">Datas específicas</td>
+          <td class="gold">Variável</td>
+          <td>Ano Novo, Dia das Mães, Dia Internacional da Mulher</td>
+          <td>Picos pontuais com criativos temáticos</td>
+          <td><span class="badge badge-blue">Alta (pontos)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 07 · RECOMENDAÇÕES -->
+<div class="section">
+  <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Recomendações Específicas — Código da Abundância</h2></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Recomendação</th><th>Plataforma</th><th>Prioridade</th><th>Impacto esperado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="label">1</td>
+          <td><strong>Reels de 30–60s com ângulo "0–7 anos"</strong> — mostrar a tese central do arquivo subconsciente em formato nativo, sem cara de anúncio</td>
+          <td>Instagram</td>
+          <td><span class="badge badge-purple">Urgente</span></td>
+          <td>Awareness + alcance orgânico amplificado</td>
+        </tr>
+        <tr>
+          <td class="label">2</td>
+          <td><strong>VSL de 3–8 min no Facebook Feed</strong> — Carla Dias conta a história da programação subconsciente com autoridade clínica, termina na oferta do Arquivo</td>
+          <td>Facebook</td>
+          <td><span class="badge badge-purple">Urgente</span></td>
+          <td>Conversão direta alto ROI</td>
+        </tr>
+        <tr>
+          <td class="label">3</td>
+          <td><strong>Campanha Advantage+ Shopping</strong> com 3–5 variações de criativo — deixar o algoritmo otimizar sem restrição de audiência</td>
+          <td>Meta</td>
+          <td><span class="badge badge-blue">Alta</span></td>
+          <td>ROAS 22% maior vs manual</td>
+        </tr>
+        <tr>
+          <td class="label">4</td>
+          <td><strong>Funil de WhatsApp</strong> — lead gratuito (e-book capítulo 1) → sequência de mensagens → oferta com link. CPL baixíssimo para Brasil</td>
+          <td>Meta → WhatsApp</td>
+          <td><span class="badge badge-blue">Alta</span></td>
+          <td>CPL R$3–8 · conversão 5–12%</td>
+        </tr>
+        <tr>
+          <td class="label">5</td>
+          <td><strong>Depoimentos UGC</strong> de compradores do Arquivo dos 7 Anos como criativos de retargeting para Modo Criação</td>
+          <td>IG · FB</td>
+          <td><span class="badge badge-teal">Média</span></td>
+          <td>Prova social autentica conversão</td>
+        </tr>
+        <tr>
+          <td class="label">6</td>
+          <td><strong>YouTube pré-roll</strong> de 15–30s com hook científico + CTA para página de vendas — construção de autoridade de Carla Dias</td>
+          <td>YouTube</td>
+          <td><span class="badge badge-teal">Média</span></td>
+          <td>Autoridade + remarketing cross-platform</td>
+        </tr>
+        <tr>
+          <td class="label">7</td>
+          <td><strong>Começar em Q1/2026</strong> (jan–mar) — CPM mais baixo do ano + alta demanda por transformação pós-virada. Janela de oportunidade ideal.</td>
+          <td>Todos</td>
+          <td><span class="badge badge-purple">Estratégico</span></td>
+          <td>Custo 20–30% menor para mesmo resultado</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>Relatório compilado por <strong>Código da Abundância</strong> · Dados: Sovran.ai, SuperAds, WordStream, Triple Whale, Meta Ads Library, pesquisa primária · Abril 2026</p>
+  <p style="margin-top:.5rem">Para uso interno — não distribuir</p>
+</div>
+
+</body>
+</html>

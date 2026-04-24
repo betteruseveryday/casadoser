@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário de 66 Dias — O Arquivo dos 7 Anos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --dark: #0D0820; --purple: #6B21A8; --violet: #4C1D95;
+    --gold: #C9A84C; --gold2: #D4AF37; --light: #F5F3FF;
+    --mid: #EDE9FE; --white: #FFFFFF; --gray: #6B7280; --text: #1A1A2E;
+  }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body { font-family: 'Lora', Georgia, serif; color: var(--text); background: #FAFAFA; line-height: 1.8; }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0D0820 0%, #1A0A35 45%, #0D0820 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 40px; position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(107,33,168,.3) 0%, transparent 70%);
+  }
+  .cover-label { font-family:'Inter',sans-serif; font-size:.72rem; letter-spacing:.28em; color:var(--gold); text-transform:uppercase; margin-bottom:1.8rem; position:relative; }
+  .cover h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,6vw,4.5rem); font-weight:900; color:#fff; line-height:1.1; margin-bottom:1rem; position:relative; }
+  .cover h1 .num { color:var(--gold2); font-style:italic; }
+  .cover-sub { font-family:'Inter',sans-serif; font-size:.65rem; letter-spacing:.22em; color:rgba(201,168,76,.8); text-transform:uppercase; margin:.5rem 0 2rem; position:relative; }
+  .cover-line { width:80px; height:2px; background:var(--gold); margin:1.5rem auto; position:relative; }
+  .cover h2 { font-family:'Lora',serif; font-size:clamp(.95rem,1.8vw,1.2rem); font-weight:400; font-style:italic; color:#DDD6FE; max-width:520px; line-height:1.65; margin-bottom:2.5rem; position:relative; }
+  .cover-phases { display:flex; gap:2rem; margin:2rem 0; position:relative; flex-wrap:wrap; justify-content:center; }
+  .cover-phase { text-align:center; }
+  .cover-phase-dot { width:12px; height:12px; border-radius:50%; margin:0 auto .5rem; }
+  .cover-phase-label { font-family:'Inter',sans-serif; font-size:.58rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+  .cover-phase-title { font-family:'Inter',sans-serif; font-size:.7rem; font-weight:600; color:#fff; }
+  .cover-progress { display:flex; gap:3px; margin:1.5rem 0; position:relative; justify-content:center; }
+  .cover-progress-seg { height:3px; border-radius:2px; width:40px; }
+  .cover-badge { font-family:'Inter',sans-serif; font-size:.65rem; letter-spacing:.18em; color:rgba(201,168,76,.6); text-transform:uppercase; margin-top:3.5rem; border-top:1px solid rgba(201,168,76,.2); padding-top:1.2rem; position:relative; }
+  .cover-meta { font-family:'Inter',sans-serif; font-size:.75rem; color:rgba(255,255,255,.3); margin-top:.8rem; position:relative; }
+
+  /* INSTRUCTIONS */
+  .instructions { max-width:860px; margin:0 auto; padding:70px 40px; }
+  .instructions h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--violet); margin-bottom:1.5rem; }
+  .instr-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:2rem 0; }
+  @media(max-width:640px){ .instr-grid{ grid-template-columns:1fr; } }
+  .instr-box { padding:1.5rem; border-radius:8px; }
+  .instr-box.light { background:var(--light); border:1px solid #DDD6FE; }
+  .instr-box.gold { background:#FFFBEB; border:1px solid #FDE68A; }
+  .instr-box h4 { font-family:'Inter',sans-serif; font-size:.65rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; margin-bottom:1rem; }
+  .instr-box h4.purple { color:var(--violet); }
+  .instr-box h4.gold-c { color:#92400E; }
+  .instr-box ul { list-style:none; }
+  .instr-box ul li { font-size:.95rem; color:var(--text); padding:.3rem 0; border-bottom:1px solid rgba(0,0,0,.05); }
+  .instr-box ul li:last-child { border-bottom:none; }
+  .golden-rule { background:var(--violet); border-radius:8px; padding:1.2rem 1.8rem; margin-top:1.5rem; }
+  .golden-rule p { font-family:'Lora',serif; font-size:1rem; font-style:italic; color:#fff; }
+
+  /* PHASE HEADER */
+  .phase-header {
+    padding:60px 40px 50px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    min-height:220px;
+  }
+  .phase-header .ph-label { font-family:'Inter',sans-serif; font-size:.65rem; letter-spacing:.28em; color:rgba(255,255,255,.6); text-transform:uppercase; margin-bottom:.8rem; }
+  .phase-header h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#fff; line-height:1.15; }
+  .phase-header .ph-sub { font-family:'Lora',serif; font-size:.95rem; font-style:italic; color:rgba(255,255,255,.65); margin-top:.8rem; }
+  .phase-bar { width:50px; height:3px; background:var(--gold); margin:.8rem 0 0; }
+
+  /* DAY GRID */
+  .day-grid { max-width:1100px; margin:0 auto; padding:40px 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:28px; }
+
+  /* DAY CARD */
+  .day-card { border-radius:10px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,.08); background:#fff; border:1px solid #EDE9FE; display:flex; flex-direction:column; }
+  .day-card.milestone { box-shadow:0 4px 24px rgba(0,0,0,.18); border-width:2px; }
+  .dc-header { padding:1rem 1.2rem .7rem; color:#fff; }
+  .dc-header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.3rem; }
+  .dc-day-num { font-family:'Inter',sans-serif; font-size:1.2rem; font-weight:700; color:#fff; }
+  .dc-fase { font-family:'Inter',sans-serif; font-size:.55rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.65); }
+  .dc-date { font-family:'Inter',sans-serif; font-size:.65rem; color:rgba(255,255,255,.5); }
+  .dc-tema { font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic; color:#fff; font-weight:600; line-height:1.3; }
+  .dc-body { padding:1rem 1.2rem; flex:1; display:flex; flex-direction:column; gap:.9rem; }
+  .dc-section-label { font-family:'Inter',sans-serif; font-size:.58rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; margin-bottom:.3rem; }
+  .dc-pratica { font-size:.9rem; color:#2D2D42; line-height:1.65; }
+  .dc-audio { font-size:.8rem; color:var(--gray); font-style:italic; padding:.4rem .7rem; background:#F5F3FF; border-radius:4px; }
+  .dc-afirmacao { background:#FFFBEB; border-left:3px solid var(--gold); padding:.7rem 1rem; border-radius:0 6px 6px 0; }
+  .dc-afirmacao p { font-family:'Lora',serif; font-size:.88rem; font-style:italic; color:#78350F; line-height:1.6; }
+  .dc-afirmacao p::before { content:"✦  "; color:var(--gold); }
+  .dc-write { display:flex; flex-direction:column; gap:.3rem; }
+  .dc-line { height:1px; border-bottom:1px dashed #C4B5FD; padding-top:20px; }
+  .dc-reflection { font-size:.78rem; color:#6B7280; font-style:italic; }
+  .dc-footer { padding:.75rem 1.2rem; background:#F5F3FF; border-top:1px solid #EDE9FE; }
+  .dc-checks { display:flex; gap:1rem; flex-wrap:wrap; }
+  .dc-check { display:flex; align-items:center; gap:.4rem; cursor:pointer; }
+  .dc-check input[type=checkbox] { width:16px; height:16px; accent-color:var(--purple); cursor:pointer; }
+  .dc-check span { font-family:'Inter',sans-serif; font-size:.72rem; color:#374151; }
+
+  /* MILESTONE badge */
+  .milestone-badge { font-family:'Inter',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; background:var(--gold); color:#000; padding:.2rem .5rem; border-radius:3px; }
+
+  /* FINAL PAGE */
+  .final-page { max-width:780px; margin:60px auto; padding:60px 40px; text-align:center; }
+  .final-page h2 { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--violet); margin-bottom:1rem; }
+  .final-page .subtitle { font-family:'Lora',serif; font-size:1.15rem; font-style:italic; color:var(--gray); margin-bottom:3rem; }
+  .next-steps { background:var(--light); border:1px solid #DDD6FE; border-radius:10px; padding:2.5rem 3rem; text-align:left; margin:2rem 0; }
+  .next-steps h3 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--violet); margin-bottom:1.5rem; text-align:center; }
+  .next-steps ol { list-style:none; counter-reset:ns; }
+  .next-steps ol li { counter-increment:ns; display:flex; gap:1rem; margin-bottom:1rem; font-size:.97rem; color:var(--text); }
+  .next-steps ol li::before { content:counter(ns); font-family:'Inter',sans-serif; font-weight:700; color:var(--gold); font-size:1.1rem; min-width:1.5rem; }
+  .next-steps ol li.highlight { font-weight:600; color:var(--violet); }
+  .final-quote { font-family:'Playfair Display',serif; font-size:1.2rem; font-style:italic; color:var(--violet); line-height:1.7; margin:2.5rem 0; }
+  .final-brand { font-family:'Inter',sans-serif; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gray); margin-top:1.5rem; }
+
+  /* print */
+  @media print {
+    .phase-header, .day-card { page-break-inside: avoid; }
+    .cover { min-height: auto; padding: 60px 40px; }
+    body { background:#fff; }
+  }
+
+  /* page-break helpers */
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-label">Código da Abundância</p>
+  <h1>Calendário de <span class="num">66</span> Dias<br>O Arquivo dos <span class="num">7</span> Anos</h1>
+  <p class="cover-sub">Programa completo de reprogramação mental</p>
+  <div class="cover-line"></div>
+  <h2>Sua jornada de transformação — dos primeiros 21 dias de reprogramação à consolidação neurológica completa no Dia 66</h2>
+  <div class="cover-phases">
+    <div class="cover-phase"><div class="cover-phase-dot" style="background:#7C3AED"></div><div class="cover-phase-label">Dias 1–7</div><div class="cover-phase-title">Soltura</div></div>
+    <div class="cover-phase"><div class="cover-phase-dot" style="background:#6D28D9"></div><div class="cover-phase-label">Dias 8–14</div><div class="cover-phase-title">Reprogramação</div></div>
+    <div class="cover-phase"><div class="cover-phase-dot" style="background:#4C1D95"></div><div class="cover-phase-label">Dias 15–21</div><div class="cover-phase-title">Ancoragem</div></div>
+    <div class="cover-phase"><div class="cover-phase-dot" style="background:#1E40AF"></div><div class="cover-phase-label">Dias 22–45</div><div class="cover-phase-title">Expansão</div></div>
+    <div class="cover-phase"><div class="cover-phase-dot" style="background:#1E3A5F"></div><div class="cover-phase-label">Dias 46–66</div><div class="cover-phase-title">Maestria</div></div>
+  </div>
+  <div class="cover-progress">
+    <div class="cover-progress-seg" style="background:#7C3AED"></div>
+    <div class="cover-progress-seg" style="background:#6D28D9"></div>
+    <div class="cover-progress-seg" style="background:#4C1D95"></div>
+    <div class="cover-progress-seg" style="background:#1E40AF; width:96px"></div>
+    <div class="cover-progress-seg" style="background:#1E3A5F; width:84px"></div>
+  </div>
+  <p style="font-family:Inter,sans-serif;font-size:.8rem;color:rgba(255,255,255,.35);position:relative;margin-top:.5rem">
+    Nome: _________________________________ &nbsp;&nbsp;&nbsp; Início: ___ / ___ / ______
+  </p>
+  <p class="cover-badge">Código da Abundância &nbsp;·&nbsp; 2026</p>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <h3>Como usar este calendário</h3>
+  <p style="font-size:1rem;color:#374151;margin-bottom:1.5rem">Este calendário acompanha o e-book e os áudios do programa <strong>O Arquivo dos 7 Anos</strong>. Os 21 dias iniciais são o núcleo da reprogramação. A extensão até o Dia 66 acompanha a pesquisa de Phillippa Lally (2010) sobre consolidação de hábitos — novos padrões neurais se tornam automáticos entre 40 e 66 dias de prática consistente.</p>
+  <div class="instr-grid">
+    <div class="instr-box light">
+      <h4 class="purple">Sequência Diária</h4>
+      <ul>
+        <li>① Ritual Matinal de 7 Minutos</li>
+        <li>② Áudio da manhã (indicado no card)</li>
+        <li>③ Prática do dia (5–10 min)</li>
+        <li>④ Áudio da noite antes de dormir</li>
+        <li>⑤ Preencher campos e marcar ☑</li>
+      </ul>
+    </div>
+    <div class="instr-box gold">
+      <h4 class="gold-c">Guia dos Áudios</h4>
+      <ul>
+        <li>🎧 Áudio 1 — Manhã, sentado (10 min)</li>
+        <li>🎧 Áudio 2 — Noite, deitado, FONES (20 min)</li>
+        <li>🎧 Áudio 3 — Visualização (15 min)</li>
+        <li>🎧 Bônus 528 Hz — Fundo ao trabalhar</li>
+        <li>⚠ Áudio 2 exige fones de ouvido.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="golden-rule">
+    <p>Regra de ouro: Se não conseguir fazer tudo, faça o mínimo — 1 minuto de respiração + afirmação âncora. Nunca zere o dia. Recomeçar conta mais do que perfeição.</p>
+  </div>
+</div>
+
+<div id="calendar-root"></div>
+
+<!-- FINAL PAGE -->
+<div class="final-page">
+  <h2>PARABÉNS.</h2>
+  <p class="subtitle">Você completou os 66 dias do programa O Arquivo dos 7 Anos.</p>
+  <div class="next-steps">
+    <h3>O que fazer agora</h3>
+    <ol>
+      <li>Continue o Ritual Matinal de 7 Minutos todos os dias.</li>
+      <li>Use o Áudio 2 (Theta) pelo menos 3 vezes por semana.</li>
+      <li class="highlight">Releia o e-book a cada 90 dias — cada leitura é feita por uma versão diferente de você.</li>
+      <li>Observe seus comportamentos financeiros trimestralmente — o que mudou?</li>
+      <li class="highlight">A consolidação neurológica está completa. O que vem agora vem de um arquivo novo.</li>
+    </ol>
+  </div>
+  <p class="final-quote">"O arquivo dos próximos anos está sendo escrito por você — agora."</p>
+  <p class="final-brand">Código da Abundância &nbsp;·&nbsp; Programa O Arquivo dos 7 Anos &nbsp;·&nbsp; 2026</p>
+</div>
+
+<script>
+const DAYS = [{"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "Reconhecer para Libertar", "pratica": "Escreva 5 frases sobre dinheiro que você ouviu antes dos 10 anos. Não pense muito — escreva a primeira coisa que vier.", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Estou tomando consciência das minhas programações — e isso já as enfraquece.", "reflection": "Qual frase ainda ressoa com mais força em você hoje?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "O Teto que Você Não Enxerga", "pratica": "Qual valor mensal lhe parece 'normal' ou 'suficiente'? De onde veio esse número? Quem na sua vida ganhava isso?", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Estou expandindo minha visão do que é possível para mim financeiramente.", "reflection": "O que aconteceria se você ganhasse 3x mais? O que te daria medo nisso?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "Quem Você Acredita que É?", "pratica": "Complete sem censura: 'Dinheiro não fica comigo porque...' Escreva tudo que vier. Depois releia como se fosse de outra pessoa.", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Estou revisando a história que conto sobre mim e dinheiro.", "reflection": "Essa história é fato ou interpretação? Qual a diferença?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "O Direito de Receber", "pratica": "Liste 3 coisas que você faz ou cria que têm valor real para outras pessoas. Quanto cobraria se cobrasse o que realmente vale?", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Estou aprendendo que receber é parte natural de contribuir genuinamente.", "reflection": "Por que você cobra menos do que sabe que vale?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "A Urgência do Gasto", "pratica": "Hoje, antes de qualquer compra não essencial, pause por 60 segundos. Observe o impulso no corpo. Onde sente? Como é? Escreva aqui.", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Estou desenvolvendo a capacidade de pausar e escolher, em vez de reagir automaticamente.", "reflection": "O que o impulso de gastar está tentando resolver emocionalmente?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "Lealdade que Prende", "pratica": "Existe alguém na sua família a quem você teme 'deixar para trás' ao crescer financeiramente? Escreva uma carta para essa pessoa (não precisa enviar).", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Meu crescimento não me afasta de quem amo — posso prosperar e continuar pertencendo.", "reflection": "O que mudaria nos seus relacionamentos se você prosperasse?"}, {"w": 1, "color": "#7C3AED", "fase": "SEMANA 1 — SOLTURA", "tema": "Revisão da Semana 1", "pratica": "Releia o que escreveu nos dias 1–6. Qual padrão aparece mais? Qual dos 7 bloqueios (Cap. 2 do e-book) é mais ativo em você?", "audio": "🎧 Áudio 1 · 10 min · 396 Hz (manhã, sentado)", "afirmacao": "Conhecer meus padrões é o primeiro passo real para transformá-los.", "reflection": "O que você descobriu sobre si mesmo que não sabia antes desta semana?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "Construindo sua Nova Crença", "pratica": "Escreva sua Bridge Belief personalizada (Cap. 4): 'Estou [verbo de processo] minha capacidade de [resultado], e cada vez mais [evidência pequena].'", "audio": "🎧 Áudio 2 · 20 min · Theta binaural (noite, fones) + Áudio 3 · 15 min", "afirmacao": "Minha mente está abrindo espaço para um padrão novo e real.", "reflection": "Sua Bridge Belief soa como verdade possível? Se não, o que precisa ajustar?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "A Noite que Reprograma", "pratica": "Esta noite, faça o Protocolo Theta com atenção máxima (Cap. 3). Ao acordar amanhã, antes de pegar o celular, anote a primeira sensação ou imagem.", "audio": "🎧 Áudio 2 · 20 min · Theta binaural — FONES OBRIGATÓRIOS", "afirmacao": "Meu subconsciente está receptivo a novos padrões enquanto durmo.", "reflection": "O que seu corpo sente ao imaginar uma relação tranquila com dinheiro?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "Quem é a Versão Próspera de Você?", "pratica": "Descreva em detalhes a versão sua que já tem relação saudável com dinheiro: como ela fala, decide, reage a oportunidades, se move no mundo.", "audio": "🎧 Áudio 3 · Visualização 15 min + Áudio 2 · noite", "afirmacao": "Estou me tornando, a cada dia, quem fui capaz de imaginar.", "reflection": "O que essa versão faria diferente amanhã?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "O Corpo que Guarda as Crenças", "pratica": "Onde no corpo você sente tensão ao pensar em dinheiro? Faça 5 min de respiração (4s in / 6s out) com atenção nessa região. Descreva o que acontece.", "audio": "🎧 Áudio 2 · noite + Bônus 528 Hz (durante a prática)", "afirmacao": "Estou liberando do corpo os padrões que não servem mais à minha prosperidade.", "reflection": "O que essa tensão corporal está protegendo?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "Treinar o SAR", "pratica": "Durante o dia inteiro, anote TRÊS evidências de abundância que normalmente passariam despercebidas. Pode ser algo pequeno — uma oportunidade notada, uma generosidade recebida.", "audio": "🎧 Áudio 2 · noite + Áudio 3 · 15 min", "afirmacao": "Minha mente está sendo treinada para notar abundância onde antes via escassez.", "reflection": "O que você passou a perceber que provavelmente sempre esteve ali?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "Dinheiro e Identidade", "pratica": "Complete 5 frases: 'A pessoa que estou me tornando em relação a dinheiro é alguém que...' Seja específico, não genérico.", "audio": "🎧 Áudio 2 · noite + Áudio 3 · 15 min", "afirmacao": "Estou construindo uma identidade financeira saudável, prática e real.", "reflection": "Qual dessas 5 frases parece mais distante? O que bloqueia ela?"}, {"w": 2, "color": "#6D28D9", "fase": "SEMANA 2 — REPROGRAMAÇÃO", "tema": "Ponto de Virada", "pratica": "Compare o que escreveu no Dia 1 com o que sente hoje. Liste 3 diferenças — em pensamento, percepção ou comportamento. Podem ser sutis.", "audio": "🎧 Áudio 2 · noite + Áudio 3 · 15 min", "afirmacao": "Cada prática me aproxima de quem estou me tornando.", "reflection": "O que ainda resiste à mudança? Qual bloqueio ainda está ativo?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "O Ritual como Identidade", "pratica": "Faça o Ritual Matinal de 7 Minutos (Cap. 6) com atenção total. Qual parte — respiração, intenção, gratidão ou afirmação — foi mais intensa hoje?", "audio": "🎧 Áudio 1 · manhã + Áudio 2 · noite + Bônus 528 Hz", "afirmacao": "Cada ritual que realizo consolida e aprofunda quem estou me tornando.", "reflection": "O que muda em você quando começa o dia com essa sequência?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "Mapeando Evidências Reais", "pratica": "Liste 5 mudanças concretas desde o Dia 1 — em pensamento, decisão, comportamento ou resultado externo. Seja específico.", "audio": "🎧 Todos os áudios no horário indicado", "afirmacao": "Estou acumulando evidências reais de que meu padrão mental está mudando.", "reflection": "Qual mudança você não esperava encontrar?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "Decidir da Nova Identidade", "pratica": "Hoje, antes de qualquer decisão financeira, pause e pergunte: 'Como a versão próspera de mim decidiria isso?' Anote pelo menos 2 situações em que aplicou isso.", "audio": "🎧 Todos os áudios no horário indicado", "afirmacao": "Minhas decisões de hoje refletem quem estou me tornando.", "reflection": "Onde foi mais difícil aplicar essa pergunta? Por quê?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "Expandindo o Teto", "pratica": "Escreva um objetivo financeiro que em 21 dias atrás parecia impossível. Por que agora parece mais possível? O que mudou na sua percepção?", "audio": "🎧 Áudio 3 · Visualização 15 min + Áudio 2 · noite", "afirmacao": "Meu cérebro está expandindo o que considera possível e normal para mim.", "reflection": "O que ainda te faz recuar quando imagina esse objetivo?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "Integração — Dentro e Fora", "pratica": "Como essas práticas continuam na sua rotina depois do Dia 21? Escreva um plano simples: qual prática mantém, em qual horário, com que frequência.", "audio": "🎧 Todos os áudios no horário indicado", "afirmacao": "O que comecei aqui continua e se expande além destes 21 dias.", "reflection": "O que você precisa remover da rotina para que essas práticas caibam?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "Celebrar é um Ato Neural", "pratica": "Escreva 3 conquistas deste programa — de qualquer tamanho. Para cada uma, celebre genuinamente: sinta orgulho, diga em voz alta, escreva com cor diferente.", "audio": "🎧 Bônus 528 Hz (dia inteiro, ao fundo)", "afirmacao": "Comemorar consolida os novos circuitos no meu cérebro — celebrar é parte do processo.", "reflection": "Por que é difícil celebrar? O que impede você de reconhecer seu próprio progresso?"}, {"w": 3, "color": "#4C1D95", "fase": "SEMANA 3 — ANCORAGEM", "tema": "A Carta para o Futuro", "pratica": "Escreva uma carta para você mesmo no Dia 66. O que quer que essa versão lembre? O que já conquistou? O que está construindo? Sele e marque para abrir em 45 dias.", "audio": "🎧 Todos os áudios no horário indicado", "afirmacao": "O arquivo dos próximos anos está sendo escrito por mim — agora.", "reflection": "Qual seria a primeira frase que você escreveria para esse você futuro?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Identidade que Ficou", "pratica": "Releia o que escreveu no Dia 21. O que ficou? O que ainda está processando?", "audio": "🎧 Áudio 2 · Theta binaural (noite) + Ritual Matinal", "afirmacao": "A transformação não terminou — ela apenas mudou de forma.", "reflection": "Qual prática dos 21 dias você mais quer manter?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Gratidão como Prática Diária", "pratica": "Liste 3 evidências de abundância que percebeu hoje. Sejam pequenas.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meu SAR está calibrado para perceber abundância onde antes havia escassez.", "reflection": "O que você não teria notado 30 dias atrás?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Voz do Subconsciente", "pratica": "Preste atenção no diálogo interno em torno de dinheiro hoje. Anote a primeira frase automática que surgiu.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Estou aprendendo a ouvir meu subconsciente sem ser controlado por ele.", "reflection": "Essa voz está mais gentil do que há 3 semanas?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Expansão do Possível", "pratica": "Atualize seu objetivo do Dia 18. Com 25 dias de reprogramação, o número mudou?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "O que era impossível se torna plausível conforme meu padrão interno muda.", "reflection": "Qual barreira ainda parece real? O que a mantém?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Hábitos da Nova Identidade", "pratica": "Liste 5 comportamentos que a versão próspera de você já pratica. Marque os que já são naturais.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Comportamentos novos se tornam naturais com repetição — estou no processo.", "reflection": "Qual comportamento ainda exige esforço consciente?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Cura de Receber", "pratica": "Hoje, aceite um elogio, uma oferta de ajuda ou uma generosidade sem minimizar. Apenas diga obrigado e sinta.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Receber com graça é uma habilidade que estou desenvolvendo.", "reflection": "O que você sentiu ao receber sem se esquivar?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Revisão dos 4 Primeiros Dias da Extensão", "pratica": "Releia suas notas dos dias 1, 7 e 14. Mapeie 5 mudanças — em percepção, linguagem ou comportamento.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Cada semana aprofundou o que a anterior começou.", "reflection": "O que surpreendeu você nesta revisão?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "O Bloqueio que Resistiu", "pratica": "Dos 7 bloqueios do Cap. 2, qual ainda aparece com mais frequência? Escreva um parágrafo honesto sobre ele.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Reconhecer o que ainda resiste é uma forma avançada de autoconsciência.", "reflection": "O que esse bloqueio estaria protegendo que você ainda não identificou?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "30 Dias de Arquivo Novo", "pratica": "Escreva a diferença entre quem você era no Dia 1 e quem você é hoje — em 3 frases diretas, sem modéstia.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "30 dias de prática já mudaram meu ponto de partida interno.", "reflection": "O que você diria para quem estava no Dia 1 desta jornada?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Regularidade que Reprograma", "pratica": "Faça o Protocolo Theta esta noite com a intenção específica: qual padrão você quer consolidar mais profundamente?", "audio": "🎧 Áudio 2 · noite · FONES · atenção máxima", "afirmacao": "A regularidade da prática é mais importante do que a intensidade de cada sessão.", "reflection": "O que acontece quando você pula um dia?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Abundância Além do Dinheiro", "pratica": "Liste 5 formas de abundância na sua vida que não têm preço. Como isso muda sua percepção de escassez?", "audio": "🎧 Áudio 2 · noite + Bônus 528 Hz", "afirmacao": "Abundância é um campo amplo — e estou aprendendo a habitá-lo inteiro.", "reflection": "A abundância nas outras áreas apoia ou contradiz sua relação com dinheiro?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Linguagem que Cria Realidade", "pratica": "Hoje, observe cada vez que você usa linguagem de escassez. Anote e reescreva em linguagem de processo.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "As palavras que escolho constroem ou corroem o padrão que estou instalando.", "reflection": "Qual frase apareceu mais vezes? O que ela revela?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Decisões sem Sabotagem", "pratica": "Revise uma decisão financeira recente. Ela veio do antigo padrão ou da nova identidade? O que você faria diferente agora?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Cada decisão consciente aprofunda os novos circuitos no meu cérebro.", "reflection": "Fica mais fácil tomar decisões alinhadas com a nova identidade?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "O Corpo e a Prosperidade", "pratica": "5 min de respiração Box (4-4-4-4) antes de uma situação financeira do dia. Como seu estado interno influenciou a situação?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meu estado fisiológico é parte da minha estratégia de prosperidade.", "reflection": "Qual situação financeira você ainda enfrenta com tensão no corpo?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Consolidando o SAR", "pratica": "Anote 5 oportunidades ou recursos que você percebeu nos últimos 7 dias que antes passariam despercebidos.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meu filtro de percepção está permanentemente recalibrado para abundância.", "reflection": "O mundo mudou ou você mudou? Como saber a diferença?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Integração Familiar", "pratica": "Como sua jornada de transformação financeira está afetando sua relação com família? Escreva 3 observações honestas.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meu crescimento é possível sem que eu abandone quem amo.", "reflection": "Alguém próximo reagiu à sua mudança? Como foi?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "O Merecimento como Fundação", "pratica": "Complete: 'Eu mereço prosperidade porque...' — escreva 7 razões, uma para cada ano dos seus primeiros 7 de vida que te programaram diferente.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "O merecimento não precisa ser ganho — precisa ser reconhecido e cultivado.", "reflection": "Quais das 7 razões ainda não parecem completamente verdadeiras?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Intenção Refinada", "pratica": "Reescreva sua Bridge Belief original (Dia 8). Depois de 39 dias, ela evoluiu? Precisa de ajuste?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Minhas intenções ficam mais precisas conforme me conheço melhor.", "reflection": "O que você sabe sobre si mesmo hoje que não sabia ao criar a Bridge Belief original?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Dia 40 — Ponto de Inflexão", "pratica": "Pesquisa de Phillippa Lally: a maioria dos hábitos se consolida entre 40 e 66 dias. Você está exatamente aqui. O que já é automático?", "audio": "🎧 Todos os áudios — dia especial", "afirmacao": "Estou na zona de consolidação — meus novos padrões estão ganhando força neurológica real.", "reflection": "O que ainda exige esforço? Esse esforço está diminuindo?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Gratidão que Vai Fundo", "pratica": "Em vez de listar o que é grato, escreva sobre o que o bloqueio mais doloroso te ensinou que você não enxergaria sem ele.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Minha história — incluindo os padrões que herdei — me deu material para uma transformação real.", "reflection": "O que você está começando a agradecer que antes via como limitação?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Silêncio e Subconsciente", "pratica": "10 minutos de silêncio completo. Sem áudio, sem celular. Apenas observe os pensamentos sobre dinheiro que surgem.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "No silêncio, consigo ouvir meu subconsciente com mais clareza.", "reflection": "Qual pensamento apareceu que você não esperava?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "A Versão de Daqui a 1 Ano", "pratica": "Descreva onde você está em termos financeiros daqui a 12 meses — em presente, como se já fosse realidade. Seja específico.", "audio": "🎧 Áudio 3 · Visualização 15 min + Áudio 2 · noite", "afirmacao": "O que descrevo com clareza e emoção começa a ser codificado como memória de futuro.", "reflection": "Onde ainda há resistência ou descrença ao descrever esse futuro?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "Rituais que Permanecem", "pratica": "Dos rituais que praticou nos 21 dias, quais já fazem parte espontânea da sua rotina? Quais ainda precisam de esforço?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Rituais que pratico espontaneamente já se tornaram parte de quem eu sou.", "reflection": "O que tornaria a prática mais fácil de manter nos próximos meses?"}, {"w": 4, "color": "#1E40AF", "fase": "FASE 4 — EXPANSÃO", "tema": "★ DIA 45 — MARCO: Releia o E-book", "pratica": "HOJE: Releia o e-book 'O Arquivo dos 7 Anos' do início ao fim. Anote o que ressoa diferente agora. O que você não entendia antes e agora faz sentido?", "audio": "🎧 Bônus 528 Hz ao fundo durante a leitura", "afirmacao": "Cada leitura é feita por uma versão diferente de mim — e isso muda o que consigo absorver.", "reflection": "Qual capítulo faz mais sentido agora do que na primeira leitura? Por quê?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Maestria em Construção", "pratica": "Identifique uma área da vida onde a abundância ainda parece bloqueada. Use os 3 passos do e-book: bloqueio, Bridge Belief, Protocolo Theta.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "As ferramentas que aprendi se aplicam além do dinheiro — são ferramentas de vida.", "reflection": "Qual área da vida você percebe que ainda opera pelo padrão antigo?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "O Impostor que Cede", "pratica": "Você ainda sente que não merece ou que vai 'ser descoberto'? Escreva o que a Síndrome do Impostor diz — e então responda ponto a ponto.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Quanto mais consolido quem estou me tornando, menos espaço sobra para o impostor.", "reflection": "O impostor está mais quieto do que há 47 dias atrás?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "A Neuroplasticidade em Ação", "pratica": "Descreva 3 comportamentos concretos que você tem hoje que eram impossíveis no Dia 1. Seja preciso — comportamentos específicos, não sensações.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meus comportamentos são a prova visível da mudança no meu cérebro.", "reflection": "Alguém ao seu redor percebeu a mudança antes de você?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Emoção como Combustível", "pratica": "Hoje, antes do áudio da noite, passe 2 min sentindo genuinamente — no corpo — a emoção da versão próspera de você. Não visualize. Apenas sinta.", "audio": "🎧 Áudio 2 · noite · FONES · atenção máxima", "afirmacao": "A emoção que precede o resultado é o idioma que o subconsciente entende.", "reflection": "Qual emoção é mais difícil de sustentar: alegria, orgulho, segurança ou paz?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "50 Dias — Linha de Chegada à Vista", "pratica": "Faltam 16 dias para o Dia 66 — o ponto de consolidação neurológica completa. O que você quer ter consolidado até lá?", "audio": "🎧 Todos os áudios — dia especial", "afirmacao": "Estou na fase final e mais profunda da reprogramação.", "reflection": "O que te impediria de chegar ao Dia 66 com consistência?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Integração Total", "pratica": "Como suas finanças externas mudaram para refletir sua transformação interna? Liste evidências concretas, por menores que sejam.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "O interno se manifesta no externo — mas o externo muda mais lentamente. Isso é normal.", "reflection": "O que você precisa fazer externamente que a transformação interna já habilitou?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "A Última Barreira", "pratica": "Honestidade máxima: existe um bloqueio que você ainda não quis olhar de frente? Escreva sobre ele sem julgamento.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "As últimas barreiras são as mais profundas — e as mais valiosas de superar.", "reflection": "O que você teria perdido se tivesse parado no Dia 21?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Abundância como Estado", "pratica": "Passe o dia inteiro operando como se já fosse abundante — não com gastos, mas com presença, generosidade, clareza. Anote 3 situações em que isso mudou o resultado.", "audio": "🎧 Bônus 528 Hz (dia inteiro, ao fundo)", "afirmacao": "Abundância é primeiro um estado interno — e depois um resultado externo.", "reflection": "Quando você age como se já fosse abundante, o que muda ao seu redor?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "O Subconsciente como Aliado", "pratica": "Escreva uma carta de agradecimento ao seu subconsciente pelo que ele protegeu — mesmo que de forma limitante. Ele fez o melhor com o que tinha.", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "Meu subconsciente não era meu inimigo — era meu protetor operando com dados desatualizados.", "reflection": "O que muda quando você vê seus padrões com compaixão em vez de frustração?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Identidade Consolidada", "pratica": "Reescreva suas 5 frases de identidade do Dia 13. Quais delas agora parecem simplesmente verdadeiras — não aspiracionais?", "audio": "🎧 Áudio 2 · noite + Ritual Matinal", "afirmacao": "A identidade que construí não é uma performance — é quem eu me tornei.", "reflection": "Qual frase ainda parece um pouco 'grande demais'? O que falta para ela se tornar real?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Os Últimos 10 Dias", "pratica": "Nos próximos 10 dias, mantenha apenas 2 práticas obrigatórias: Ritual Matinal e Protocolo Theta. Registre aqui o comprometimento.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "A simplicidade consistente é mais poderosa do que a complexidade esporádica.", "reflection": "Qual das práticas você quer manter para sempre — não como obrigação, mas como escolha?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Gratidão pelo Processo Completo", "pratica": "Escreva sobre 3 momentos difíceis desta jornada que, agora, percebe como pontos de virada.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "A resistência que encontrei foi exatamente proporcional ao quanto valia a pena mudar.", "reflection": "O que você aprendeu sobre si mesmo que nenhum livro poderia ter ensinado?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Sabedoria Acumulada", "pratica": "Você sabe coisas sobre seu subconsciente que não sabia antes. Escreva os 5 insights mais importantes desta jornada — em suas próprias palavras.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "O conhecimento que integrei é meu — não está no livro, está em mim.", "reflection": "Qual insight mudou mais profundamente como você se vê?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Transmissão", "pratica": "Há alguém em sua vida que se beneficiaria destas práticas? Como você transmitiria isso — não como receita, mas como convite?", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "O que transforma, quando compartilhado com genuinidade, multiplica.", "reflection": "O que você teria precisado ouvir antes do Dia 1 que poderia dizer agora para alguém?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "60 Dias — Consolidado", "pratica": "Pesquisas de habituação: entre os dias 60 e 66, novos padrões passam a operar sem esforço consciente. Observe hoje: o que já é automático?", "audio": "🎧 Todos os áudios — dia especial", "afirmacao": "Estou atravessando o limiar da consolidação neurológica — o novo padrão está se tornando o padrão padrão.", "reflection": "O que você teria achado impossível em 60 dias de constância antes de começar?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Preparação para o Dia 66", "pratica": "Encontre a carta que escreveu no Dia 21. Releia o envelope. Não abra ainda — mas lembre do que sentiu ao escrever.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "A versão que escreveu essa carta e a que vai abri-la são pessoas diferentes.", "reflection": "Como você imagina que se sentirá ao ler suas próprias palavras do Dia 21?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "A Mente que Você Construiu", "pratica": "Comparação: pensamento automático sobre dinheiro no Dia 1 vs. hoje. Escreva 5 pares — antes / depois.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "Meu cérebro agora opera com arquivos novos — e eles funcionam automaticamente.", "reflection": "Qual mudança de pensamento foi a mais difícil? E a mais libertadora?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Bridge Belief Evoluída", "pratica": "Escreva a versão final da sua Bridge Belief — aquela que já não é ponte, mas destino. Ela deveria soar como simples verdade agora.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "O que precisei acreditar como ponte, estou vivendo como realidade.", "reflection": "O que ainda é ponte e ainda não é realidade? Isso é honesto — anote sem julgamento."}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "Abundância como Estilo de Vida", "pratica": "Como a abundância se manifestou hoje — em qualquer forma? Percepção, oportunidade, relacionamento, criatividade, recurso. Anote sem filtro.", "audio": "🎧 Ritual Matinal + Bônus 528 Hz", "afirmacao": "Abundância não é um destino — é uma forma de navegar o mundo.", "reflection": "Em quais áreas da vida a abundância ainda encontra resistência?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "A Véspera do Arquivo", "pratica": "Amanhã você abre a carta. Hoje, escreva o que a jornada de 65 dias significou para você — em poucas frases, direto ao coração.", "audio": "🎧 Ritual Matinal + Áudio 2 · noite", "afirmacao": "Cada dia de prática foi um voto para quem eu estava me tornando.", "reflection": "Se você pudesse resumir esta jornada em uma palavra, qual seria?"}, {"w": 5, "color": "#1E3A5F", "fase": "FASE 5 — MAESTRIA", "tema": "★ DIA 66 — ABRA A CARTA", "pratica": "Abra a carta que escreveu no Dia 21. Leia devagar. Chore se precisar. Sorria se quiser. Depois, escreva aqui o que a versão do Dia 21 não sabia mas a de hoje sabe.", "audio": "🎧 Bônus 528 Hz (dia inteiro) — nenhuma prática obrigatória além desta", "afirmacao": "O arquivo foi reescrito. O que vem agora vem de um eu diferente, mais livre.", "reflection": "O que a versão do Dia 66 diria para a versão do Dia 1, se pudesse?"}];
+
+const PHASES = {"1": {"label": "SEMANA 1", "title": "SOLTURA", "subtitle": "Dias 1–7 · Identificar e enfraquecer os circuitos antigos", "color": "#7C3AED", "bg": "#4C1D95"}, "2": {"label": "SEMANA 2", "title": "REPROGRAMAÇÃO", "subtitle": "Dias 8–14 · Instalar ativamente os novos padrões", "color": "#6D28D9", "bg": "#3B0764"}, "3": {"label": "SEMANA 3", "title": "ANCORAGEM", "subtitle": "Dias 15–21 · Consolidar a nova identidade", "color": "#4C1D95", "bg": "#2E1065"}, "4": {"label": "FASE 4", "title": "EXPANSÃO", "subtitle": "Dias 22–45 · Consolidação profunda e expansão do padrão", "color": "#1E40AF", "bg": "#1e3a8a"}, "5": {"label": "FASE 5", "title": "MAESTRIA", "subtitle": "Dias 46–66 · Integração neurológica completa · Estudo Phillippa Lally", "color": "#1E3A5F", "bg": "#0F172A"}};
+
+const phaseOrder = [1,2,3,4,5];
+
+function makeDayCard(dayData, dayNum) {
+  const isSpecial = dayData.tema.startsWith("★");
+  const card = document.createElement('div');
+  card.className = 'day-card' + (isSpecial ? ' milestone' : '');
+  card.style.borderColor = dayData.color + '44';
+
+  const cleanTema = dayData.tema.replace('★ ', '');
+
+  card.innerHTML = `
+    <div class="dc-header" style="background:${dayData.color}">
+      <div class="dc-header-top">
+        <span class="dc-day-num">DIA ${String(dayNum).padStart(2,'0')}</span>
+        ${isSpecial ? '<span class="milestone-badge">Marco</span>' : ''}
+        <span class="dc-date">Data: ____/____/______</span>
+      </div>
+      <div class="dc-fase">${dayData.fase}</div>
+      <div class="dc-tema">${cleanTema}</div>
+    </div>
+    <div class="dc-body">
+      <div>
+        <div class="dc-section-label" style="color:${dayData.color}">Prática do dia</div>
+        <div class="dc-pratica">${dayData.pratica}</div>
+      </div>
+      <div class="dc-audio">${dayData.audio}</div>
+      <div class="dc-afirmacao"><p>${dayData.afirmacao}</p></div>
+      <div class="dc-write">
+        <div class="dc-section-label" style="color:${dayData.color}">Evidência notada hoje</div>
+        <div class="dc-line"></div>
+        <div class="dc-line"></div>
+        <div class="dc-section-label" style="color:${dayData.color};margin-top:.4rem">Reflexão</div>
+        <div class="dc-reflection">${dayData.reflection}</div>
+        <div class="dc-line"></div>
+        <div class="dc-line"></div>
+      </div>
+    </div>
+    <div class="dc-footer">
+      <div class="dc-checks">
+        <label class="dc-check"><input type="checkbox"><span>Ritual matinal</span></label>
+        <label class="dc-check"><input type="checkbox"><span>Áudio ouvido</span></label>
+        <label class="dc-check"><input type="checkbox"><span>Prática feita</span></label>
+        <label class="dc-check"><input type="checkbox"><span>Calendário preenchido</span></label>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function buildCalendar() {
+  const root = document.getElementById('calendar-root');
+  let currentPhase = null;
+  let grid = null;
+
+  DAYS.forEach((day, idx) => {
+    const dayNum = idx + 1;
+    if (day.w !== currentPhase) {
+      currentPhase = day.w;
+      const pm = PHASES[currentPhase];
+      const phDiv = document.createElement('div');
+      phDiv.className = 'phase-header';
+      phDiv.style.background = `linear-gradient(135deg, ${pm.bg} 0%, ${pm.color} 40%, #0D0820 100%)`;
+      phDiv.innerHTML = `
+        <div class="ph-label">${pm.label}</div>
+        <h2>${pm.title}</h2>
+        <div class="ph-sub">${pm.subtitle}</div>
+        <div class="phase-bar"></div>
+      `;
+      root.appendChild(phDiv);
+      grid = document.createElement('div');
+      grid.className = 'day-grid';
+      root.appendChild(grid);
+    }
+    grid.appendChild(makeDayCard(day, dayNum));
+  });
+}
+
+buildCalendar();
+</script>
+</body>
+</html>

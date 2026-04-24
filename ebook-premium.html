@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Arquivo dos 7 Anos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark:    #0D0820;
+    --purple:  #6B21A8;
+    --violet:  #4C1D95;
+    --gold:    #C9A84C;
+    --gold2:   #D4AF37;
+    --light:   #F5F3FF;
+    --mid:     #EDE9FE;
+    --white:   #FFFFFF;
+    --gray:    #6B7280;
+    --text:    #1A1A2E;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.85;
+  }
+
+  /* ─── PAGE BREAKS (print) ─── */
+  @media print {
+    .page-break { page-break-after: always; }
+    .no-break   { page-break-inside: avoid; }
+    body { font-size: 11pt; }
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0D0820 0%, #1A0A35 45%, #0D0820 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(107,33,168,0.25) 0%, transparent 70%);
+  }
+  .cover-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .cover h1 .num {
+    color: var(--gold2);
+    font-style: italic;
+  }
+  .cover-line {
+    width: 80px; height: 2px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+  }
+  .cover h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    font-style: italic;
+    color: #DDD6FE;
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+  .cover-brain {
+    width: 220px; height: 220px;
+    background: radial-gradient(ellipse, rgba(107,33,168,0.6) 0%, rgba(76,29,149,0.3) 50%, transparent 70%);
+    border-radius: 50%;
+    margin: 2rem auto;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(212,175,55,0.3);
+    position: relative;
+  }
+  .cover-brain::after {
+    content: '🧠';
+    font-size: 5rem;
+    filter: saturate(0) brightness(3);
+    opacity: 0.7;
+  }
+  .cover-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(212,175,55,0.7);
+    text-transform: uppercase;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    padding-top: 1.5rem;
+  }
+
+  /* ─── CHAPTER COVER ─── */
+  .chapter-cover {
+    min-height: 40vh;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--dark) 100%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 80px;
+    margin-bottom: 0;
+  }
+  .chapter-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .chapter-cover h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    max-width: 700px;
+  }
+  .chapter-bar {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0 0;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .content p {
+    font-size: 1.05rem;
+    margin-bottom: 1.4rem;
+    color: #1e1b2e;
+  }
+
+  .content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--violet);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .content h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 2rem 0 0.5rem;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 2.5rem;
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+    border-radius: 0 8px 8px 0;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--violet);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ─── RESEARCH QUOTE ─── */
+  .research-quote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    background: #0D0820;
+    border-radius: 8px;
+    position: relative;
+  }
+  .research-quote p {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #DDD6FE;
+    margin: 0 0 0.8rem;
+  }
+  .research-quote .source {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-style: normal;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  /* ─── BLOCK BOX ─── */
+  .block {
+    margin: 2.5rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #C4B5FD;
+  }
+  .block-header {
+    background: var(--purple);
+    padding: 0.9rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .block-body {
+    background: var(--light);
+    padding: 1.5rem 1.8rem;
+  }
+  .block-body p { font-size: 0.95rem; margin-bottom: 0.8rem; }
+  .block-body p:last-child { margin-bottom: 0; }
+  .block-body strong { color: var(--purple); }
+
+  /* ─── SUMMARY BOX ─── */
+  .summary {
+    margin: 2.5rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #FDE68A;
+  }
+  .summary-header {
+    background: #92400E;
+    padding: 0.9rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FEF3C7;
+  }
+  .summary-body {
+    background: #FFFBEB;
+    padding: 1.2rem 1.5rem;
+  }
+  .summary-body p {
+    font-size: 0.9rem;
+    color: #1A1A2E;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #FDE68A;
+    margin: 0;
+  }
+  .summary-body p:last-child { border-bottom: none; }
+  .summary-body p::before { content: '→  '; color: #92400E; font-weight: 600; }
+
+  /* ─── BLOQUEIO CARD ─── */
+  .bloqueio {
+    margin: 1.5rem 0;
+    padding: 1.5rem 1.8rem;
+    background: var(--white);
+    border: 1px solid #C4B5FD;
+    border-left: 5px solid var(--purple);
+    border-radius: 0 8px 8px 0;
+  }
+  .bloqueio-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 0.6rem;
+  }
+  .bloqueio p { font-size: 0.93rem; margin-bottom: 0.5rem; }
+  .bloqueio p:last-child { margin-bottom: 0; }
+
+  /* ─── IMAGE PLACEHOLDER ─── */
+  .img-block {
+    margin: 2.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1A0A35 0%, #0D0820 100%);
+    min-height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .img-block-inner {
+    text-align: center;
+    padding: 40px;
+  }
+  .img-block .icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.7; }
+  .img-block .caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #DDD6FE;
+    letter-spacing: 0.05em;
+    font-style: italic;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 3rem auto;
+  }
+  .divider-full {
+    border: none;
+    border-top: 1px solid #E9D5FF;
+    margin: 3rem 0;
+  }
+
+  /* ─── TOC ─── */
+  .toc { padding: 60px 80px; max-width: 760px; margin: 0 auto; }
+  .toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--violet);
+    margin-bottom: 2.5rem;
+  }
+  .toc-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed #C4B5FD;
+    gap: 1rem;
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-label {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .toc-chapter {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─── INTRO SECTION ─── */
+  .intro-section {
+    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+    padding: 60px 80px;
+  }
+  .intro-section .intro-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .intro-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--violet);
+    margin-bottom: 2rem;
+  }
+
+  /* ─── STAT HIGHLIGHT ─── */
+  .stat {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--purple);
+    line-height: 1;
+  }
+  .stat-box {
+    background: var(--dark);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .stat-box .stat { color: var(--gold); font-size: 2.5rem; }
+  .stat-box p { color: #DDD6FE; font-size: 0.9rem; margin: 0; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--dark);
+    color: #6B7280;
+    text-align: center;
+    padding: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ CAPA ═══════════════════════════════ -->
+<div class="cover page-break">
+  <div class="cover-label">Código da Abundância · Programa Completo</div>
+  <h1>O Arquivo dos <span class="num">7</span> Anos</h1>
+  <div class="cover-line"></div>
+  <h2>Os hábitos mentais que milionários têm — e ninguém ensina</h2>
+  <div class="cover-brain"></div>
+  <p style="color:#9CA3AF;font-family:'Inter',sans-serif;font-size:0.85rem;max-width:460px;margin-top:1.5rem;line-height:1.6;">Como reprogramar seu subconsciente para a abundância em 21 dias, com base em neurociência comportamental e práticas espirituais aplicadas.</p>
+  <div class="cover-badge">Código da Abundância · 2026</div>
+</div>
+
+<!-- ═══════════════════════════════ SUMÁRIO ═══════════════════════════════ -->
+<div class="toc page-break">
+  <h2>Sumário</h2>
+  <div class="toc-item"><span class="toc-label">Introdução — O que Ninguém Te Contou sobre Dinheiro e Mente</span><span class="toc-chapter">Intro</span></div>
+  <div class="toc-item"><span class="toc-label">A Arquitetura da Mente que Decide Tudo</span><span class="toc-chapter">Cap. 1</span></div>
+  <div class="toc-item"><span class="toc-label">Os 7 Bloqueios que o Subconsciente Cria sobre Dinheiro</span><span class="toc-chapter">Cap. 2</span></div>
+  <div class="toc-item"><span class="toc-label">Neuroplasticidade — Seu Cérebro Pode Mudar</span><span class="toc-chapter">Cap. 3</span></div>
+  <div class="toc-item"><span class="toc-label">A Linguagem do Subconsciente</span><span class="toc-chapter">Cap. 4</span></div>
+  <div class="toc-item"><span class="toc-label">O Protocolo de 21 Dias</span><span class="toc-chapter">Cap. 5</span></div>
+  <div class="toc-item"><span class="toc-label">Práticas Espirituais com Base Neural</span><span class="toc-chapter">Cap. 6</span></div>
+  <div class="toc-item"><span class="toc-label">Quando a Resistência Aparecer</span><span class="toc-chapter">Cap. 7</span></div>
+  <div class="toc-item"><span class="toc-label">Conclusão — Você Não É Seus Padrões</span><span class="toc-chapter">Fim</span></div>
+</div>
+
+<!-- ═══════════════════════════════ INTRODUÇÃO ═══════════════════════════════ -->
+<div class="intro-section page-break">
+  <div class="intro-label">Introdução</div>
+  <h2>O que Ninguém Te Contou<br>sobre Dinheiro e Mente</h2>
+</div>
+<div class="content page-break">
+  <p>Imagine duas pessoas. A primeira trabalha doze horas por dia, poupa quando pode, faz cursos, tenta negócios, se dedica — e ainda assim, ao olhar para o extrato bancário no fim do mês, encontra sempre o mesmo número: insuficiente. A segunda não é mais inteligente, não trabalhou mais, não teve mais sorte visível. Mas o dinheiro parece ficar. Crescer. Multiplicar.</p>
+  <p>O que separa as duas não é disciplina. Não é estratégia financeira. Não é nem mesmo o quanto cada uma ganha.</p>
+  <p><strong>É o que cada uma acredita, no nível mais profundo da mente, que merece.</strong></p>
+
+  <div class="pull-quote">
+    <p>"A relação de uma pessoa com dinheiro não é determinada por quanto ela ganha — é determinada por um conjunto de programações do subconsciente formadas entre zero e sete anos de idade, que operam automaticamente e sabotam qualquer esforço consciente que as contradiga."</p>
+  </div>
+
+  <p>Isso significa que você pode aprender todas as técnicas de finanças pessoais do mundo, pode se motivar com todos os podcasts de sucesso disponíveis, pode definir metas, criar planilhas, acordar cedo, trabalhar até tarde — e ainda assim, se as suas programações subconscientes disserem que dinheiro é perigoso, que ricos são desonestos, que você não merece mais do que teve na infância, seu cérebro vai encontrar uma forma de confirmar exatamente essas crenças.</p>
+  <p>Não por má sorte. Por arquitetura neural.</p>
+
+  <div class="img-block">
+    <div class="img-block-inner">
+      <div class="icon">🧠</div>
+      <div class="caption">O subconsciente processa 11 milhões de bits de informação por segundo.<br>A consciência processa apenas 50.</div>
+    </div>
+  </div>
+
+  <p>Este livro foi escrito para desmontar esse mecanismo e, mais importante, para mostrar como reescrevê-lo. Não com pensamento positivo superficial. Não com frases motivacionais. Com neurociência comportamental aplicada em práticas diárias que qualquer pessoa pode fazer em menos de vinte minutos por dia.</p>
+
+  <div class="stat-box">
+    <div class="stat">95%</div>
+    <p>das suas decisões financeiras são tomadas pelo <em>subconsciente</em> — não pela razão consciente. (Fonte: pesquisas de Benjamin Libet e Gerald Zaltman, Harvard Business School)</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 1 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 1</div>
+  <h2>A Arquitetura da Mente<br>que Decide Tudo</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Você acredita que toma decisões financeiras conscientemente. Analisa, pondera, escolhe. Mas há uma estatística incômoda que os pesquisadores de neurociência cognitiva repetem há duas décadas: aproximadamente 95% das decisões que você toma em um dia não passam pela sua consciência.</p>
+
+  <div class="research-quote">
+    <p>"O Sistema 1 opera de forma automática e rápida, com pouco ou nenhum esforço e nenhuma percepção de controle voluntário."</p>
+    <p class="source">— Daniel Kahneman, <em>Rápido e Devagar: Duas Formas de Pensar</em> (2011) · Prêmio Nobel de Economia</p>
+  </div>
+
+  <h3>O Cérebro que Aprende Antes de Pensar</h3>
+  <p>Entre zero e sete anos de idade, o cérebro humano opera predominantemente em ondas cerebrais de baixa frequência — theta (4–8 Hz) e delta (0,5–4 Hz). Essas são as mesmas frequências que um adulto atinge apenas em estados profundos de meditação ou sono.</p>
+  <p>Para a criança, esse é o estado padrão de vigília. Sem filtros críticos. Sem capacidade de questionar o que está sendo instalado. Tudo que é repetido, observado, sentido com intensidade emocional entra direto no subconsciente como verdade absoluta.</p>
+
+  <div class="img-block" style="min-height:200px;">
+    <div class="img-block-inner">
+      <div class="icon">〰️</div>
+      <div class="caption">Ondas cerebrais por faixa etária<br><span style="color:#C4B5FD;font-size:0.75rem;">Infância: predominância theta/delta · Adulto acordado: predominância beta · Meditação profunda: theta</span></div>
+    </div>
+  </div>
+
+  <h3>O Sistema Límbico e as Crenças Emocionais</h3>
+  <p>No centro do cérebro está o sistema límbico, responsável pelo processamento emocional e pela formação de memórias. A amígdala funciona como um alarme de sobrevivência — ela avalia o ambiente em busca de ameaças e, quando encontra algo que associa a perigo, dispara uma resposta de luta, fuga ou paralisação.</p>
+  <p>O que poucos percebem é que <strong>a amígdala não distingue entre uma ameaça física e uma ameaça financeira simbólica.</strong> Para ela, a sensação de "não há dinheiro suficiente" pode acionar o mesmo circuito de sobrevivência que uma ameaça real.</p>
+
+  <div class="research-quote">
+    <p>"Nomear uma emoção — o ato de colocar sentimentos em palavras — reduz significativamente a resposta da amígdala, diminuindo a ativação emocional automática."</p>
+    <p class="source">— Matthew Lieberman, UCLA · <em>Putting Feelings Into Words</em> · Psychological Science, 2007</p>
+  </div>
+
+  <hr class="divider-full">
+
+  <div class="block no-break">
+    <div class="block-header">⚡ Prática do Capítulo 1 — Auditoria de Crenças</div>
+    <div class="block-body">
+      <p>Responda sem pensar muito — a primeira resposta que vier:</p>
+      <p><strong>1.</strong> O que as pessoas ao meu redor diziam sobre dinheiro quando eu era criança?</p>
+      <p><strong>2.</strong> Como os adultos da minha família se sentiam quando faltava dinheiro?</p>
+      <p><strong>3.</strong> Qual era a "identidade financeira" da sua família?</p>
+      <p><strong>Por que funciona:</strong> nomear as origens de uma crença já reduz sua ativação automática na amígdala — um processo documentado por Lieberman (UCLA) como "labeling".</p>
+    </div>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>95% das decisões financeiras são tomadas pelo subconsciente, não pela razão.</p>
+      <p>Entre 0 e 7 anos, o cérebro opera em theta — altamente receptivo, sem filtros críticos.</p>
+      <p>A amígdala não distingue ameaça física de financeira — escassez crônica cria alerta permanente.</p>
+      <p>Nomear as origens de uma crença já reduz neurologicamente seu poder automático.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 2 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 2</div>
+  <h2>Os 7 Bloqueios que o Subconsciente<br>Cria sobre Dinheiro</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Existem sete padrões neurais recorrentes em pessoas que trabalham muito mas não constroem riqueza de forma sustentável. Eles não são falhas de caráter. São estratégias de sobrevivência que o cérebro desenvolveu para protegê-lo de algo que, em algum momento da sua história, foi percebido como perigoso.</p>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">1 · O Teto Invisível</div>
+    <p><strong>Como aparece:</strong> A pessoa cresce financeiramente até um ponto e para — ou cai. Sempre na mesma faixa.</p>
+    <p><strong>Mecanismo neural:</strong> O sistema límbico associou riqueza superior ao "normal familiar" com perigo simbólico. O cérebro cria resistência por homeostase — o mesmo mecanismo que faz você suar quando esquenta demais.</p>
+    <p><strong>Origem:</strong> crescer numa família onde riqueza era julgada moralmente ("rico é ladrão", "dinheiro corrompe").</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">2 · A Identidade da Escassez</div>
+    <p><strong>Como aparece:</strong> "Eu sou o tipo de pessoa que sempre está no limite." Mesmo quando a situação melhora, a narrativa interna não muda.</p>
+    <p><strong>Mecanismo neural:</strong> O córtex pré-frontal medial avalia se as experiências são "consistentes comigo". Quando abundância não faz parte da identidade, o cérebro a trata como ameaça à coerência interna.</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">3 · O Sabotador do Merecimento</div>
+    <p><strong>Como aparece:</strong> A pessoa cobra menos do que vale. Sente culpa ao gastar consigo mesma. Recusa oportunidades por achar que "não é para ela".</p>
+    <p><strong>Mecanismo neural:</strong> O sistema de recompensa dopaminérgico foi condicionado a não liberar satisfação ao receber — receber ativa desconforto em vez de prazer.</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">4 · O Ciclo da Urgência</div>
+    <p><strong>Como aparece:</strong> Gasta assim que o dinheiro chega — por um impulso mais forte que a vontade consciente.</p>
+    <p><strong>Mecanismo neural:</strong> O sistema límbico interpreta dinheiro como recurso de sobrevivência iminente — precisa ser usado agora porque pode acabar. É o mesmo mecanismo que faz pessoas em situação de fome comer mais do que precisam.</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">5 · A Lealdade Familiar Oculta</div>
+    <p><strong>Como aparece:</strong> Culpa inexplicável ao crescer. Boicota oportunidades. Medo de "deixar para trás" quem ama.</p>
+    <p><strong>Mecanismo neural:</strong> A ínsula detecta quando o sucesso pode criar separação de um grupo de referência. Ultrapassar o nível financeiro da família pode ser percebido como traição — e o cérebro cria autossabotagem para manter a coerência com o grupo.</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">6 · O Bloqueio do Esforço</div>
+    <p><strong>Como aparece:</strong> Só se autoriza a ter dinheiro se sofreu muito para ganhá-lo. Quando algo é fácil, parece suspeito.</p>
+    <p><strong>Mecanismo neural:</strong> A dopamina foi condicionada a liberar apenas após esforço intenso. Facilidade ativa suspeita em vez de satisfação.</p>
+  </div>
+
+  <div class="bloqueio no-break">
+    <div class="bloqueio-title">7 · A Síndrome do Impostor Financeiro</div>
+    <p><strong>Como aparece:</strong> Conquista mas não mantém. Cresce e logo algo consome o crescimento. Sensação de que "a qualquer momento vão descobrir que não sou quem pareço".</p>
+    <p><strong>Mecanismo neural:</strong> O córtex pré-frontal medial mantém uma "imagem de self" coerente. Quando os resultados externos excedem a imagem interna, o cérebro cria comportamentos para reconciliar os dois.</p>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>Os 7 bloqueios são estratégias de sobrevivência — não fraquezas de caráter.</p>
+      <p>O Teto Invisível, a Identidade da Escassez e o Bloqueio do Esforço são os três mais comuns.</p>
+      <p>Identificar seu bloqueio dominante é o primeiro passo real — o cérebro não pode reprogramar o que não sabe que existe.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 3 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 3</div>
+  <h2>Neuroplasticidade —<br>Seu Cérebro Pode Mudar</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Até a década de 1990, a neurociência acreditava que o cérebro adulto era essencialmente fixo. Essa visão foi completamente revertida. Hoje sabemos que o cérebro é plástico — capaz de criar novas conexões neurais, reorganizar circuitos existentes e até gerar novos neurônios ao longo de toda a vida.</p>
+
+  <div class="research-quote">
+    <p>"Neurons that fire together, wire together." — Neurônios que disparam juntos se conectam juntos.</p>
+    <p class="source">— Donald Hebb, <em>The Organization of Behavior</em> (1949) · Princípio fundamental da neuroplasticidade</p>
+  </div>
+
+  <p>Em linguagem prática: toda vez que você pensa um pensamento, sente uma emoção ou realiza um comportamento, os neurônios envolvidos se comunicam. Se isso se repete com frequência suficiente, a conexão entre eles se fortalece — torna-se mais rápida, mais automática. É assim que crenças se tornam automáticas. E é assim que podem ser reescritas.</p>
+
+  <h3>O Estado Theta e a Janela de Reprogramação</h3>
+  <p>As ondas theta (4–8 Hz) ocorrem naturalmente em dois momentos do dia adulto: nos primeiros minutos após acordar e nos últimos minutos antes de dormir. Nesse estado, o córtex pré-frontal — responsável pelo pensamento crítico — reduz sua atividade, criando uma via de acesso direta ao sistema límbico.</p>
+
+  <div class="stat-box">
+    <div class="stat">66</div>
+    <p>dias é o tempo médio real para um padrão neural se consolidar. (Fonte: Phillippa Lally, University College London, <em>European Journal of Social Psychology</em>, 2010 — estudo com 96 participantes)</p>
+  </div>
+
+  <h3>O Cortisol que Bloqueia a Mudança</h3>
+  <p>O cortisol em excesso inibe a formação de novas sinapses no hipocampo — a estrutura responsável por consolidar novas memórias. Tentar reprogramar crenças em estado de estresse crônico é como tentar escrever na água. Por isso, o protocolo deste programa prioriza sempre práticas em estados de baixo cortisol: ao acordar, antes de dormir e após exercícios de respiração.</p>
+
+  <div class="block no-break">
+    <div class="block-header">⚡ Prática do Capítulo 3 — Protocolo da Janela Theta</div>
+    <div class="block-body">
+      <p><strong>1.</strong> Deite-se na posição de dormir. Luzes apagadas.</p>
+      <p><strong>2.</strong> Respire por 2 minutos: 4s de inspiração, 6s de expiração.</p>
+      <p><strong>3.</strong> Quando sentir o corpo pesado, diga mentalmente com emoção: <em>"Minha mente está programada para criar e manter abundância."</em></p>
+      <p><strong>4.</strong> Visualize por 2–3 minutos como seria acordar como uma versão sua que já tem relação saudável com dinheiro.</p>
+      <p><strong>Por que funciona:</strong> você está aproveitando a queda natural do cortisol e a entrada em estado theta para instalar intenções no subconsciente sem a resistência do filtro crítico.</p>
+    </div>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>O cérebro é plástico: cria novos circuitos e enfraquece os antigos ao longo de toda a vida.</p>
+      <p>Estado theta reabre a janela de acesso ao subconsciente — ocorre naturalmente antes de dormir e ao acordar.</p>
+      <p>Cortisol elevado inibe formação de novas sinapses — reprogramar em estresse não funciona.</p>
+      <p>21 dias criam a ruptura inicial. Consolidação real ocorre entre 45 e 66 dias de prática consistente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 4 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 4</div>
+  <h2>A Linguagem do Subconsciente —<br>Como Falar com a Parte que Manda</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Se você já tentou usar afirmações positivas — "eu sou rico", "o dinheiro flui para mim" — e sentiu que estava mentindo para si mesmo, não estava. O problema não era a prática. Era o idioma errado.</p>
+
+  <h3>Por Que Afirmações Comuns Não Funcionam</h3>
+  <p>O subconsciente não processa o "não". Pesquisas em linguística cognitiva demonstram que a instrução "não pense num elefante rosa" produz exatamente o oposto. Para processar a negação, o cérebro primeiro precisa ativar o que está sendo negado.</p>
+
+  <div class="research-quote">
+    <p>"Paradoxalmente, pessoas com baixa autoestima que foram instruídas a repetir afirmações de alta autoestima apresentaram resultados piores do que o grupo controle. A contradição entre a afirmação e a crença instalada criava dissonância cognitiva."</p>
+    <p class="source">— Joanne Wood et al., University of Waterloo · <em>Psychological Science</em>, 2009</p>
+  </div>
+
+  <h3>Bridge Beliefs — A Crença Ponte</h3>
+  <p>Uma Bridge Belief não afirma onde você quer chegar. Ela afirma que a mudança é possível e está em curso. O cérebro não a rejeita porque não contradiz a realidade presente. Mas ela orienta o <strong>Sistema de Ativação Reticular (SAR)</strong> a buscar evidências do novo padrão.</p>
+
+  <div class="pull-quote">
+    <p>"Estou aprendendo a criar e manter abundância, e cada dia noto mais evidências disso."</p>
+  </div>
+
+  <p>O SAR é uma rede neural no tronco cerebral que filtra o que você percebe no ambiente com base nos seus padrões de atenção e crença. Mude a crença — e você literalmente começa a notar o que sempre esteve ali mas era filtrado pela programação anterior.</p>
+
+  <div class="block no-break">
+    <div class="block-header">⚡ Prática do Capítulo 4 — Construindo sua Bridge Belief</div>
+    <div class="block-body">
+      <p><strong>Modelo:</strong> <em>"Estou [verbo de processo] minha capacidade de [resultado desejado], e cada vez mais [evidência pequena que já existe]."</em></p>
+      <p><strong>Teto Invisível:</strong> "Estou expandindo meu limite mental sobre o que posso ganhar, e começo a perceber oportunidades que antes não via."</p>
+      <p><strong>Merecimento:</strong> "Estou aprendendo a receber com mais facilidade, e cada vez me sinto mais confortável cobrando o que vale meu trabalho."</p>
+      <p><strong>Lealdade Familiar:</strong> "Meu crescimento não me separa de quem amo — posso prosperar e continuar pertencendo."</p>
+    </div>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>Afirmações que contradizem a realidade percebida geram dissonância cognitiva e reforçam a descrença.</p>
+      <p>Ancoragem neural = linguagem + emoção + imagem sensorial repetida em estado theta.</p>
+      <p>Bridge Beliefs são aceitas pelo cérebro porque não contradizem o presente — mas orientam o SAR para o novo padrão.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 5 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 5</div>
+  <h2>O Protocolo de 21 Dias —<br>Como Usar Este Programa</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>O Calendário de 21 Dias e os Áudios não foram organizados aleatoriamente. Cada semana corresponde a uma fase específica do processo de reprogramação neural.</p>
+
+  <div class="bloqueio no-break" style="border-left-color:#7C3AED;">
+    <div class="bloqueio-title" style="color:#7C3AED;">Semana 1 — Soltura (Dias 1–7)</div>
+    <p>O cérebro precisa enfraquecer os circuitos antigos antes de criar novos. Práticas de identificação e escrita terapêutica trazem crenças à consciência — o que já reduz sua ativação. <strong>Áudio 1</strong> (manhã, 10 min · 396 Hz).</p>
+  </div>
+
+  <div class="bloqueio no-break" style="border-left-color:#6D28D9;">
+    <div class="bloqueio-title" style="color:#6D28D9;">Semana 2 — Reprogramação (Dias 8–14)</div>
+    <p>Com os circuitos antigos enfraquecidos, esta é a janela de instalação ativa. <strong>Áudios 2 + 3</strong>. Visualização guiada ativa os mesmos circuitos que seriam ativados pela experiência real — documentado em estudos de neuroimagem com pianistas que <em>apenas imaginavam</em> tocar (Pascual-Leone, Harvard).</p>
+  </div>
+
+  <div class="bloqueio no-break" style="border-left-color:#4C1D95;">
+    <div class="bloqueio-title" style="color:#4C1D95;">Semana 3 — Ancoragem (Dias 15–21)</div>
+    <p>Consolidação das novas sinapses. Rituais de identidade — práticas que agem não apenas sobre a crença, mas sobre o senso de self. <strong>Todos os áudios + ritual matinal.</strong></p>
+  </div>
+
+  <h3>Guia dos Áudios</h3>
+  <div class="block no-break">
+    <div class="block-header">🎧 Sequência Completa de Uso</div>
+    <div class="block-body">
+      <p><strong>Áudio 1</strong> — Manhã, sentado, antes do celular (10 min · 396 Hz · limpeza de crenças)</p>
+      <p><strong>Áudio 2</strong> — Noite, deitado, FONES OBRIGATÓRIOS (20 min · binaural theta 4–8 Hz · reprogramação)</p>
+      <p><strong>Áudio 3</strong> — Qualquer horário após respiração (15 min · visualização de abundância)</p>
+      <p><strong>Bônus 528 Hz</strong> — Fundo ao trabalhar ou estudar (60 min · coerência cardíaca)</p>
+    </div>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>As três semanas seguem a sequência neural: Soltura → Reprogramação → Ancoragem.</p>
+      <p>Áudio 2 exige fones — os dois canais precisam ser diferentes para criar o efeito binaural.</p>
+      <p>Adormecer durante o Áudio 2 não é falha — o subconsciente em sono leve continua receptivo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 6 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 6</div>
+  <h2>Práticas Espirituais<br>com Base Neural</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Tradições espirituais milenares desenvolveram, por observação e prática, tecnologias de transformação interna que a neurociência moderna está apenas começando a documentar. Gratidão, intenção, ritual, meditação, respiração — não são conceitos New Age. São processos com substratos neurais identificáveis.</p>
+
+  <h3>Gratidão como Tecnologia Neural</h3>
+
+  <div class="research-quote">
+    <p>"Práticas de gratidão aumentam os níveis de dopamina e serotonina, reduzem o cortisol e fortalecem conexões no córtex pré-frontal — a área responsável por planejamento e autorregulação."</p>
+    <p class="source">— Robert Emmons &amp; Michael McCullough · <em>Journal of Personality and Social Psychology</em>, 2003 · UC Davis</p>
+  </div>
+
+  <p>O mecanismo mais relevante é o impacto no <strong>Sistema de Ativação Reticular</strong>. Quando você pratica gratidão específica — não genérica — você instrui o SAR a procurar mais evidências daquele padrão. Literalmente reprograma o filtro da percepção.</p>
+
+  <h3>O Corpo que Guarda as Crenças</h3>
+
+  <div class="research-quote">
+    <p>"Neuropeptídeos — moléculas que transmitem informação emocional — não se limitam ao cérebro. Estão distribuídas por todo o corpo, especialmente no sistema digestivo, no coração e no sistema imunológico."</p>
+    <p class="source">— Candace Pert · <em>Molecules of Emotion</em> (1997) · National Institute of Mental Health</p>
+  </div>
+
+  <p>Crenças sobre dinheiro não estão apenas na mente. Estão armazenadas no corpo como tensão muscular crônica, padrões de respiração, postura. A respiração lenta ativa o nervo vago, que estimula o sistema parassimpático — o estado de criação, não de sobrevivência.</p>
+
+  <div class="block no-break">
+    <div class="block-header">⚡ Ritual Matinal de 7 Minutos</div>
+    <div class="block-body">
+      <p><strong>Minutos 1–2 · Respiração:</strong> 5s de inspiração, 5s de expiração. Regula o sistema nervoso antes de qualquer outra coisa.</p>
+      <p><strong>Minutos 3–4 · Intenção escrita:</strong> UMA orientação para o dia — não uma lista. Ex: "Hoje me oriento para tomar decisões financeiras com clareza."</p>
+      <p><strong>Minutos 5–6 · Gratidão específica:</strong> "Sou grato(a) por [algo concreto] porque [por que isso importa]." Sinta — não leia mecanicamente.</p>
+      <p><strong>Minuto 7 · Afirmação âncora:</strong> Sua Bridge Belief 3 vezes, em voz alta, com a imagem visual de como seria essa versão de você.</p>
+    </div>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>Gratidão específica reprograma o SAR — o filtro cerebral que decide o que você percebe no ambiente.</p>
+      <p>Crenças sobre dinheiro estão no corpo — a respiração é a intervenção mais direta no sistema nervoso.</p>
+      <p>5 minutos de respiração rítmica alteram marcadores fisiológicos de estresse de forma mensurável.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAP 7 ═══════════════════════════════ -->
+<div class="chapter-cover page-break">
+  <div class="chapter-num">Capítulo 7</div>
+  <h2>Quando a Resistência<br>Aparecer</h2>
+  <div class="chapter-bar"></div>
+</div>
+<div class="content">
+  <p>Em algum momento dos 21 dias, algo vai acontecer. Você vai esquecer de fazer a prática dois dias seguidos. Vai sentir que está "forçando". Vai ter um dia financeiramente frustrante. Vai sentir resistência.</p>
+
+  <div class="pull-quote">
+    <p>Isso não é sinal de que o protocolo está falhando. É sinal de que está funcionando.</p>
+  </div>
+
+  <h3>Por Que a Resistência é Evidência de Progresso</h3>
+  <p>O cérebro é um órgão conservador. Sua função primária não é a felicidade — é a sobrevivência. E sobrevivência significa previsibilidade. O conhecido, mesmo que doloroso, é tratado como seguro. O novo, mesmo que melhor, é tratado como ameaça.</p>
+  <p>Quando você começa a alterar padrões profundamente instalados, o sistema límbico ativa o <strong>impulso homeostático</strong> — o impulso de retornar ao estado de equilíbrio conhecido. Resistência, então, é o sinal de que você está chegando perto de uma fronteira real.</p>
+
+  <h3>O Que Fazer quando a Sabotagem Chegar</h3>
+  <p>A sabotagem raramente aparece como um anúncio. Chega disfarçada de lógica: "hoje não deu tempo", "isso não está funcionando". Quando perceber esses pensamentos, não os combata — nomeie-os: <em>"Estou tendo um pensamento de resistência."</em> Depois, faça apenas o mínimo: um minuto de respiração e a afirmação âncora.</p>
+
+  <div class="pull-quote">
+    <p>"Resistência é parte do processo. Meu cérebro está se reorganizando. Faço um minuto agora e continuo amanhã."</p>
+  </div>
+
+  <div class="summary no-break">
+    <div class="summary-header">O que ficou deste capítulo</div>
+    <div class="summary-body">
+      <p>Resistência é evidência de que o protocolo está atingindo padrões reais.</p>
+      <p>Não combata pensamentos de sabotagem: nomeie-os. Nomear reduz a ativação da amígdala.</p>
+      <p>O mínimo eficaz: 1 minuto de respiração + afirmação âncora. Nunca zere completamente.</p>
+      <p>Pausar conscientemente é diferente de largar — agência sobre a própria prática é parte da reprogramação.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CONCLUSÃO ═══════════════════════════════ -->
+<div class="chapter-cover page-break" style="background:linear-gradient(135deg,#92400E 0%,#0D0820 100%);">
+  <div class="chapter-num" style="color:#FDE68A;">Conclusão</div>
+  <h2>Você Não É<br>Seus Padrões</h2>
+  <div class="chapter-bar" style="background:#FDE68A;"></div>
+</div>
+<div class="content">
+  <p>Você chegou até aqui. Isso já é evidência.</p>
+  <p>O que quero deixar como ideia final não é sobre dinheiro. É sobre identidade. Os padrões que exploramos neste livro — os 7 bloqueios, as programações da infância, os circuitos de escassez — não são você. São arquivos que foram instalados em você, na maioria das vezes sem que ninguém pedisse permissão.</p>
+  <p>A criança de sete anos que absorvia mensagens sobre dinheiro não tinha capacidade crítica para filtrar o que entrava. Você não escolheu suas crenças iniciais.</p>
+
+  <div class="pull-quote">
+    <p><strong>Mas o adulto que você é hoje escolhe o que faz com elas.</strong></p>
+  </div>
+
+  <p>Reprogramar o subconsciente não é sobre se tornar uma pessoa diferente. É sobre remover as camadas instaladas sobre quem você realmente é — uma pessoa com capacidade de criar, manter e expandir abundância, se os circuitos que sustentam isso forem cultivados com consistência.</p>
+
+  <div class="block no-break">
+    <div class="block-header">O que fazer agora</div>
+    <div class="block-body">
+      <p><strong>1.</strong> Se ainda não começou o Calendário, comece hoje. Não amanhã.</p>
+      <p><strong>2.</strong> Releia o capítulo do seu bloqueio dominante (Cap. 2) uma vez por semana.</p>
+      <p><strong>3.</strong> Use os áudios nos horários exatos indicados no Cap. 5 — a sequência importa.</p>
+      <p><strong>4.</strong> No Dia 21, escreva uma carta para si mesmo sobre o que mudou. Releia no Dia 66.</p>
+      <p><strong>5.</strong> Consolidação real acontece entre os Dias 45 e 66. Não pare aqui.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="text-align:center;padding:40px 0;">
+    <p style="font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--violet);margin-bottom:1rem;">"O arquivo dos seus sete anos foi escrito por outros.<br>O arquivo dos próximos sete é seu."</p>
+    <div style="width:40px;height:2px;background:var(--gold);margin:1.5rem auto;"></div>
+    <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:var(--gray);letter-spacing:0.1em;">Código da Abundância · O Arquivo dos 7 Anos · 2026</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div class="footer">
+  <span>O Arquivo dos 7 Anos</span> · Código da Abundância · 2026<br>
+  Programa completo de reprogramação mental em 21 dias
+</div>
+
+</body>
+</html>
